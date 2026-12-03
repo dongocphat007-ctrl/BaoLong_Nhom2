@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=page_title %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>{{ page_title }}</h1>
+    <div class="grid grid-3" style="margin-top:20px;">
+      {% for cat in categories %}
+        <div class="card">
+          <div>
+            <h3>{{ cat.name }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ cat.description }}</p>
+            <small style="color:var(--bl-blue);">{{ cat.products.count }} sản phẩm bảo hiểm</small>
+          </div>
+          <a class="btn btn-primary" href="{% url 'products:enterprise_category' cat.slug %}" style="margin-top:12px;">Xem danh sách</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

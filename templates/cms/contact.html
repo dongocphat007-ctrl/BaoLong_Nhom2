@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Liên hệ — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Liên hệ" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Liên hệ Bảo hiểm Bảo Long</h1>
+    <div class="grid grid-2" style="margin-top:20px;">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>{{ site_setting.company_name }}</h3>
+          <p><strong>Trụ sở chính:</strong> {{ site_setting.address }}</p>
+          <p><strong>Điện thoại:</strong> {{ site_setting.phone }}</p>
+          <p><strong>Hotline 24/7:</strong> {{ site_setting.hotline }}</p>
+          <p><strong>Email:</strong> {{ site_setting.email }}</p>
+        </div>
+
+        <div class="card">
+          <h3>Quy trình tiếp nhận &amp; hỗ trợ khách hàng</h3>
+          <ul>
+            {% for doc in documents %}
+              <li style="margin-bottom:8px;">
+                <strong>{{ doc.title }}</strong>
+                {% if doc.description %}<br><small style="color:var(--bl-muted);">{{ doc.description }}</small>{% endif %}
+                {% if doc.pdf_file %}<br><a href="{{ doc.pdf_file.url }}" target="_blank">Tải PDF quy trình</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Gửi thông tin liên hệ</h2>
+        <form method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+          <div class="form-group">{{ form.content.label_tag }}{{ form.content }}{{ form.content.errors }}</div>
+          <button class="btn btn-primary" type="submit">Gửi liên hệ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Đơn hàng {{ order.order_code }} — Bảo Tâm An{% endblock %}
+{% block breadcrumb %}
+  {% url 'orders:portal_home' as bta_url %}
+  {% include "includes/breadcrumb.html" with parent_label="Bảo Tâm An" parent_url=bta_url current_label=order.order_code %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card">
+      <h1>Xác nhận Đơn hàng {{ order.order_code }}</h1>
+      <p><strong>Trạng thái:</strong> {{ order.get_payment_status_display }}</p>
+      <p><strong>Người mua:</strong> {{ order.buyer_name }} ({{ order.buyer_phone }} — {{ order.buyer_email }})</p>
+      <p><strong>Người được bảo hiểm:</strong> {{ order.insured_name }} (CMND/CCCD: {{ order.insured_id_number }})</p>
+      <p><strong>Gói bảo hiểm:</strong> {{ order.plan.name }} — Chu kỳ: {{ order.get_billing_cycle_display }}</p>
+      <p style="font-size:18px;color:var(--bl-blue);"><strong>Tổng phí: {{ order.calculated_fee|intcomma:False }} VNĐ</strong></p>
+
+      {% if order.payment_status != "paid" %}
+        <form action="{% url 'orders:confirm_payment' order.order_code %}" method="post" style="margin-top:16px;">
+          {% csrf_token %}
+          <button class="btn btn-gold" type="submit">Xác nhận Thanh toán (Mô phỏng)</button>
+        </form>
+      {% else %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          Đơn hàng đã thanh toán thành công! Bạn có thể tra cứu GCNBH tại
+          <a href="{% url 'lookup:certificate' %}?cert_type=person&cert_number={{ order.order_code }}">Cổng tra cứu GCNBH</a>
+          hoặc lịch sử thanh toán tại
+          <a href="{% url 'lookup:payment' %}?contract_number={{ order.order_code }}&lookup_code={{ order.insured_id_number }}">Cổng tra cứu thanh toán</a>.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

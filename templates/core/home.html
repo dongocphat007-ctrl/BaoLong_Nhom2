@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ — Bảo hiểm Bảo Long{% endblock %}
+{% block content %}
+<section class="hero-slider">
+  {% for slide in slides %}
+    <div class="hero-slide theme-{{ slide.gradient_theme }} {% if forloop.first %}active{% endif %}">
+      <div class="container">
+        {% if slide.badge %}<span class="hero-badge">{{ slide.badge }}</span>{% endif %}
+        <h1>{{ slide.title }}</h1>
+        {% if slide.subtitle %}<p>{{ slide.subtitle }}</p>{% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="hero-slide theme-blue active">
+      <div class="container">
+        <h1>BẢO HIỂM BẢO LONG</h1>
+        <p>Đồng hành - Đồng chia sẻ cùng Quý khách hàng.</p>
+      </div>
+    </div>
+  {% endfor %}
+  <button class="slider-arrow prev" type="button" aria-label="Previous slide">&lsaquo;</button>
+  <button class="slider-arrow next" type="button" aria-label="Next slide">&rsaquo;</button>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{{ t.featured_products }}</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-3">
+      {% for prod in featured_products %}
+        <div class="card">
+          <div>
+            <small style="color:var(--bl-gold);font-weight:700;">{{ prod.category.name }}</small>
+            <h3>{{ prod.name }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ prod.summary|truncatewords:24 }}</p>
+          </div>
+          <a class="btn btn-outline" href="{{ prod.get_absolute_url }}">{{ t.view_more }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" data-tab-group>
+  <div class="container">
+    <h2 class="section-title">{{ t.insurance_by_need }}</h2>
+    <div class="section-line"></div>
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" data-tab-target="need-corp">🏢 {{ t.products_corp }}</button>
+      <button class="tab-btn" type="button" data-tab-target="need-pers">👤 {{ t.products_pers }}</button>
+    </div>
+
+    <div id="need-corp" class="tab-panel active">
+      <div class="grid grid-3">
+        {% for cat in enterprise_categories %}
+          <div class="card">
+            <div>
+              <h3>{{ cat.name }}</h3>
+              <p style="color:var(--bl-muted);font-size:14px;">{{ cat.description }}</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'products:enterprise_category' cat.slug %}">{{ t.view_more }}</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="need-pers" class="tab-panel">
+      <div class="grid grid-4">
+        {% for prod in personal_products %}
+          <div class="card">
+            <div>
+              <h3>{{ prod.name }}</h3>
+              <p style="color:var(--bl-muted);font-size:13.5px;">{{ prod.summary|truncatewords:18 }}</p>
+            </div>
+            <a class="btn btn-primary" href="{{ prod.get_absolute_url }}">{{ t.view_more }}</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-tab-group>
+  <div class="container">
+    <h2 class="section-title">{{ t.awards }}</h2>
+    <div class="section-line"></div>
+    <div class="tab-bar">
+      {% for yr in award_years %}
+        <button class="tab-btn {% if forloop.first %}active{% endif %}" type="button" data-tab-target="award-{{ yr }}">{{ yr }}</button>
+      {% endfor %}
+    </div>
+    {% for yr in award_years %}
+      <div id="award-{{ yr }}" class="tab-panel {% if forloop.first %}active{% endif %}">
+        <div class="grid grid-2">
+          {% for aw in awards %}
+            {% if aw.year == yr %}
+              <div class="card">
+                <div>
+                  <span class="hero-badge" style="background:var(--bl-gold-light);color:#7c5a10;">Năm {{ aw.year }}</span>
+                  <h3 style="margin-top:8px;">{{ aw.title }}</h3>
+                  <p style="color:var(--bl-muted);font-size:14px;">{{ aw.description }}</p>
+                </div>
+                <a class="btn btn-outline" href="{{ aw.detail_url }}">{{ t.view_more }}</a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">{{ t.news_events }}</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-2">
+      {% if lead_news %}
+        <div class="card">
+          <div>
+            <small style="color:var(--bl-gold);font-weight:700;">{{ lead_news.category.name }} • {{ lead_news.published_at|date:"d/m/Y" }}</small>
+            <h3>{{ lead_news.title }}</h3>
+            <p style="color:var(--bl-muted);">{{ lead_news.summary }}</p>
+          </div>
+          <a class="btn btn-primary" href="{{ lead_news.get_absolute_url }}">{{ t.view_more }}</a>
+        </div>
+      {% endif %}
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        {% for item in side_news %}
+          <div class="card" style="padding:14px;">
+            <small style="color:var(--bl-muted);">{{ item.category.name }} • {{ item.published_at|date:"d/m/Y" }}</small>
+            <a href="{{ item.get_absolute_url }}" style="font-weight:600;margin-top:4px;">{{ item.title }}</a>
+          </div>
+        {% endfor %}
+        <div><a class="btn btn-outline" href="{% url 'cms:news_list' %}">Xem toàn bộ tin tức</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-4">
+      {% for qlink in quick_links %}
+        <div class="card" style="text-align:center;">
+          <div>
+            <h3>{{ qlink.title }}</h3>
+            <p style="color:var(--bl-muted);font-size:13.5px;">{{ qlink.subtitle }}</p>
+          </div>
+          <a class="btn btn-gold" href="{{ qlink.target_url }}">{{ qlink.button_label }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

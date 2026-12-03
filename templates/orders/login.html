@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập Bảo Tâm An — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% url 'orders:portal_home' as bta_url %}
+  {% include "includes/breadcrumb.html" with parent_label="Bảo Tâm An" parent_url=bta_url current_label="Đăng nhập" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:460px;">
+    <div class="form-card">
+      <h1>Đăng nhập Khách hàng</h1>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-group">{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}</div>
+        <div class="form-group">{{ form.password.label_tag }}{{ form.password }}{{ form.password.errors }}</div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

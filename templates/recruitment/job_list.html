@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Tuyển dụng — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Tuyển dụng" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Cơ hội Nghề nghiệp tại Bảo hiểm Bảo Long</h1>
+
+    <div class="form-card" style="margin:16px 0;">
+      <form method="get" action="{% url 'recruitment:job_list' %}" class="grid grid-3" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="job_loc">Khu vực</label>
+          <select id="job_loc" name="location">
+            <option value="">-- Tất cả khu vực --</option>
+            {% for loc in locations %}
+              <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="job_year">Năm tuyển dụng</label>
+          <select id="job_year" name="year">
+            <option value="">-- Tất cả năm --</option>
+            {% for yr in years %}
+              <option value="{{ yr }}" {% if selected_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+          <a class="btn btn-outline" href="{% url 'recruitment:job_list' %}">Tất cả</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>STT</th><th>Vị trí</th><th>Khu vực</th><th>Nộp đơn tại</th><th>Hạn nộp hồ sơ</th><th>Thao tác</th></tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td><strong>{{ job.title }}</strong></td>
+              <td>{{ job.location }}</td>
+              <td>{{ job.submission_unit }}</td>
+              <td>{{ job.deadline|date:"d/m/Y" }}</td>
+              <td><a class="btn btn-primary" href="{{ job.get_absolute_url }}">Xem &amp; Ứng tuyển</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6">Hiện chưa có vị trí phù hợp với tiêu chí lọc.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

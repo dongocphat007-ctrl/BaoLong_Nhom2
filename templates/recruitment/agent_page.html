@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Đại lý Bảo hiểm — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Đại lý" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      <a class="tab-btn" href="#section-1">Đại lý của Bảo Long</a>
+      <a class="tab-btn" href="#section-2">Quyền lợi - Hoa hồng</a>
+      <a class="tab-btn" href="#section-3">Huấn luyện</a>
+      <a class="tab-btn" href="#section-4">Câu hỏi thường gặp</a>
+      <a class="tab-btn" href="#section-5">Đăng ký làm đại lý</a>
+    </div>
+
+    <h1>Hợp tác Đại lý Bảo hiểm Bảo Long</h1>
+
+    <div class="grid grid-3" style="margin-top:16px;">
+      <div id="section-1" class="card">
+        <h3>Đại lý của Bảo Long</h3>
+        <p>Hệ thống gần 1.000 đại lý chuyên nghiệp trên toàn quốc được cấp chứng chỉ theo quy định Bộ Tài Chính.</p>
+      </div>
+      <div id="section-2" class="card">
+        <h3>Quyền lợi - Hoa hồng</h3>
+        <p>Hưởng mức hoa hồng cạnh tranh theo từng nghiệp vụ, chính sách thưởng doanh số quý/năm và hỗ trợ ấn chỉ.</p>
+      </div>
+      <div id="section-3" class="card">
+        <h3>Huấn luyện &amp; E-learning</h3>
+        <p>Đào tạo bài bản kỹ năng khai thác bảo hiểm phi nhân thọ kết hợp hệ thống học tập E-learning linh hoạt.</p>
+      </div>
+    </div>
+
+    <div id="section-4" style="margin-top:28px;">
+      <h2>Những câu hỏi thường gặp</h2>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">1. Điều kiện để trở thành Đại lý Bảo Long là gì? <span>+</span></button>
+        <div class="accordion-body"><p>Công dân Việt Nam từ 18 tuổi trở lên, có năng lực hành vi dân sự đầy đủ và hoàn thành khóa đào tạo cấp chứng chỉ đại lý.</p></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">2. Hồ sơ đăng ký đại lý cần chuẩn bị những gì? <span>+</span></button>
+        <div class="accordion-body"><p>CCCD/CMND bản sao, ảnh thẻ và đơn đăng ký đại lý theo mẫu của Bảo Long.</p></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">3. Thời gian xét duyệt hồ sơ bao lâu? <span>+</span></button>
+        <div class="accordion-body"><p>Đơn vị thành viên tại tỉnh/thành phố sẽ liên hệ trong vòng 3–5 ngày làm việc sau khi nhận đăng ký.</p></div>
+      </div>
+    </div>
+
+    <div id="section-5" class="form-card" style="margin-top:32px;max-width:840px;">
+      <h2>Đăng ký làm Đại lý Bảo hiểm Bảo Long</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="grid grid-3">
+          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">{{ form.province.label_tag }}{{ form.province }}{{ form.province.errors }}</div>
+          <div class="form-group">{{ form.ward.label_tag }}{{ form.ward }}{{ form.ward.errors }}</div>
+          <div class="form-group">{{ form.id_number.label_tag }}{{ form.id_number }}{{ form.id_number.errors }}</div>
+          <div class="form-group">{{ form.issue_date.label_tag }}{{ form.issue_date }}{{ form.issue_date.errors }}</div>
+          <div class="form-group">{{ form.issue_place.label_tag }}{{ form.issue_place }}{{ form.issue_place.errors }}</div>
+          <div class="form-group">{{ form.gender.label_tag }}{{ form.gender }}{{ form.gender.errors }}</div>
+        </div>
+        <div class="form-group">{{ form.purpose.label_tag }}{{ form.purpose }}{{ form.purpose.errors }}</div>
+        <button class="btn btn-primary" type="submit">Gửi đăng ký đại lý</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

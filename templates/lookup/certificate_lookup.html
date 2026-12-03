@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Cổng tra cứu Giấy chứng nhận bảo hiểm — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Tra cứu thông tin GCNBH" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:860px;">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      <a class="tab-btn active" href="{% url 'lookup:certificate' %}">Tra cứu GCNBH</a>
+      <a class="tab-btn" href="{% url 'lookup:payment' %}">Tra cứu thanh toán</a>
+      <a class="tab-btn" href="{% url 'lookup:claim_status' %}">Tra cứu tiến độ bồi thường</a>
+    </div>
+
+    <div class="form-card">
+      <h1>Cổng tra cứu Giấy chứng nhận bảo hiểm</h1>
+      <form method="get" action="{% url 'lookup:certificate' %}">
+        <div class="form-group">
+          <label for="id_cert_type">Chọn loại tra cứu</label>
+          <select id="id_cert_type" name="cert_type" onchange="this.form.submit()">
+            <option value="vehicle" {% if cert_type == 'vehicle' %}selected{% endif %}>Xe cơ giới</option>
+            <option value="person" {% if cert_type == 'person' %}selected{% endif %}>Con người</option>
+          </select>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="id_cert_number">Số GCNBH *</label>
+            <input id="id_cert_number" type="text" name="cert_number" value="{{ cert_number }}" placeholder="Ví dụ: BL-XC-2026-001">
+          </div>
+          <div class="form-group">
+            <label for="id_holder_name">{% if cert_type == 'vehicle' %}Tên chủ xe{% else %}Tên NĐBH{% endif %}</label>
+            <input id="id_holder_name" type="text" name="holder_name" value="{{ holder_name }}">
+          </div>
+
+          {% if cert_type == 'vehicle' %}
+            <div class="form-group">
+              <label for="id_license_plate">Biển kiểm soát</label>
+              <input id="id_license_plate" type="text" name="license_plate" value="{{ license_plate }}" placeholder="Ví dụ: 51H-12345">
+            </div>
+            <div class="form-group">
+              <label for="id_chassis_number">Số khung</label>
+              <input id="id_chassis_number" type="text" name="chassis_number" value="{{ chassis_number }}">
+            </div>
+            <div class="form-group">
+              <label for="id_engine_number">Số máy</label>
+              <input id="id_engine_number" type="text" name="engine_number" value="{{ engine_number }}">
+            </div>
+          {% else %}
+            <div class="form-group">
+              <label for="id_type_select">Loại định danh</label>
+              <select id="id_type_select" name="id_type">
+                <option value="">-- Tất cả --</option>
+                <option value="CCCD/CMND" {% if id_type == 'CCCD/CMND' %}selected{% endif %}>CCCD / CMND</option>
+                <option value="Hộ chiếu" {% if id_type == 'Hộ chiếu' %}selected{% endif %}>Hộ chiếu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="id_number_input">Số định danh</label>
+              <input id="id_number_input" type="text" name="id_number" value="{{ id_number }}">
+            </div>
+          {% endif %}
+        </div>
+        <button class="btn btn-primary" type="submit" name="submit" value="1">Tra cứu</button>
+      </form>
+
+      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>{% endif %}
+
+      {% if result %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          <h3>Thông tin Giấy chứng nhận: {{ result.cert_number }}</h3>
+          <p><strong>Loại:</strong> {{ result.get_cert_type_display }} | <strong>Sản phẩm:</strong> {{ result.product_name }}</p>
+          <p><strong>Chủ hợp đồng / NĐBH:</strong> {{ result.holder_name }}</p>
+          {% if result.cert_type == 'vehicle' %}
+            <p><strong>Biển kiểm soát:</strong> {{ result.license_plate }} | <strong>Số khung:</strong> {{ result.chassis_number }} | <strong>Số máy:</strong> {{ result.engine_number }}</p>
+          {% else %}
+            <p><strong>Định danh:</strong> {{ result.id_type }} — {{ result.id_number }}</p>
+          {% endif %}
+          <p><strong>Hiệu lực:</strong> {{ result.valid_from|date:"d/m/Y" }} → {{ result.valid_to|date:"d/m/Y" }} | <strong>Trạng thái:</strong> {{ result.status }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

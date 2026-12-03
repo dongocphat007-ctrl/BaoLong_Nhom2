@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Chính sách — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Chính sách" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <h1>Chính sách Bảo hiểm Bảo Long</h1>
+    {% for p in policies %}
+      <div class="card" style="margin-top:16px;">
+        <h3>{{ p.title }}</h3>
+        <p style="color:var(--bl-muted);">{{ p.summary }}</p>
+        <p style="white-space:pre-line;">{{ p.content }}</p>
+        {% if p.pdf_file %}
+          <div><a class="btn btn-primary" href="{{ p.pdf_file.url }}" target="_blank">Tải tài liệu chính sách (PDF)</a></div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

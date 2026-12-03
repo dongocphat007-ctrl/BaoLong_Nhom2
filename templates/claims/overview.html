@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Bồi thường — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Bồi thường" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Hướng dẫn Giải quyết Quyền lợi Bồi thường</h1>
+    <p style="color:var(--bl-muted);">Hotline hỗ trợ sự cố khẩn cấp 24/7: <strong>1900 545517</strong></p>
+
+    <div class="grid grid-3" style="margin-top:20px;">
+      {% for g in guides %}
+        <div class="card">
+          <div>
+            <h3>{{ g.title }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ g.summary }}</p>
+          </div>
+          <a class="btn btn-primary" href="{{ g.get_absolute_url }}">Xem quy trình &amp; biểu mẫu</a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="form-card" style="margin-top:36px;max-width:780px;">
+      <h2>Yêu cầu giải quyết bồi thường trực tuyến</h2>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="grid grid-2">
+          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+          <div class="form-group">{{ form.policy_number.label_tag }}{{ form.policy_number }}{{ form.policy_number.errors }}</div>
+        </div>
+        <div class="form-group">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+        <div class="form-group">{{ form.content.label_tag }}{{ form.content }}{{ form.content.errors }}</div>
+        <div class="form-group">{{ form.attachment.label_tag }}{{ form.attachment }}{{ form.attachment.errors }}</div>
+        <button class="btn btn-primary" type="submit">Gửi yêu cầu bồi thường</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

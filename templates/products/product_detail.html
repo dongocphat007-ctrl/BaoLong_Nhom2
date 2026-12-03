@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% if product.category.group_type == "ca-nhan" %}
+    {% url 'products:personal_list' as cat_url %}
+  {% else %}
+    {% url 'products:enterprise_list' as cat_url %}
+  {% endif %}
+  {% include "includes/breadcrumb.html" with parent_label=product.category.name parent_url=cat_url current_label=product.name %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="tab-bar" style="justify-content:flex-start;border-bottom:1px solid var(--bl-border);padding-bottom:12px;">
+      <a class="tab-btn" href="#section-1">Giới thiệu</a>
+      <a class="tab-btn" href="#section-2">Quyền lợi &amp; Phạm vi</a>
+      {% if product.reference_fee_note %}<a class="tab-btn" href="#section-3">Chi phí tham khảo</a>{% endif %}
+      {% if faqs %}<a class="tab-btn" href="#section-4">Câu hỏi thường gặp</a>{% endif %}
+    </div>
+
+    <div id="section-1">
+      <h1>{{ product.name }}</h1>
+      <p style="font-size:16px;color:var(--bl-muted);">{{ product.summary }}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+        {% if product.rules_file %}
+          <a class="btn btn-primary" href="{{ product.rules_file.url }}" target="_blank">Tải Quy tắc bảo hiểm (PDF)</a>
+        {% endif %}
+        {% if product.brochure_file %}
+          <a class="btn btn-outline" href="{{ product.brochure_file.url }}" target="_blank">Tải Brochure / Tài liệu</a>
+        {% endif %}
+      </div>
+      {% if product.insured_object %}
+        <div class="card" style="margin-top:12px;">
+          <h3>Đối tượng bảo hiểm</h3>
+          <p style="white-space:pre-line;">{{ product.insured_object }}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div id="section-2" style="margin-top:32px;">
+      <h2>Quyền lợi &amp; Phạm vi bảo hiểm</h2>
+      {% if benefit_tabs %}
+        <div data-tab-group>
+          <div class="tab-bar" style="justify-content:flex-start;">
+            {% for tab in benefit_tabs %}
+              <button class="tab-btn {% if forloop.first %}active{% endif %}" type="button" data-tab-target="btab-{{ tab.pk }}">{{ tab.title }}</button>
+            {% endfor %}
+          </div>
+          {% for tab in benefit_tabs %}
+            <div id="btab-{{ tab.pk }}" class="tab-panel card {% if forloop.first %}active{% endif %}">
+              <p style="white-space:pre-line;">{{ tab.content }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="grid grid-2" style="margin-top:16px;">
+        {% if product.coverage_scope %}
+          <div class="card"><h3>Phạm vi bảo hiểm</h3><p style="white-space:pre-line;">{{ product.coverage_scope }}</p></div>
+        {% endif %}
+        {% if product.exclusions %}
+          <div class="card"><h3>Các điểm loại trừ</h3><p style="white-space:pre-line;">{{ product.exclusions }}</p></div>
+        {% endif %}
+      </div>
+      {% if product.claim_guide %}
+        <div class="card" style="margin-top:16px;">
+          <h3>Giải quyết bồi thường</h3>
+          <p style="white-space:pre-line;">{{ product.claim_guide }}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if product.reference_fee_note %}
+      <div id="section-3" style="margin-top:32px;">
+        <h2>Chi phí tham khảo</h2>
+        <div class="card"><p style="white-space:pre-line;">{{ product.reference_fee_note }}</p></div>
+      </div>
+    {% endif %}
+
+    {% if faqs %}
+      <div id="section-4" style="margin-top:32px;">
+        <h2>Những câu hỏi thường gặp</h2>
+        {% for faq in faqs %}
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button">{{ faq.question }} <span>+</span></button>
+            <div class="accordion-body"><p>{{ faq.answer }}</p></div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if related_products %}
+      <div style="margin-top:36px;">
+        <h2>Bảo hiểm khác</h2>
+        <div class="grid grid-4">
+          {% for item in related_products %}
+            <div class="card">
+              <h3>{{ item.name }}</h3>
+              <a class="btn btn-outline" href="{{ item.get_absolute_url }}">Xem thêm</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

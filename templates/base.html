@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bảo hiểm Bảo Long — Bao Long Insurance{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  {% include "includes/header.html" %}
+  {% block breadcrumb %}{% endblock %}
+  <main>
+    {% if messages %}
+      <div class="container" style="padding-top:16px;">
+        {% for msg in messages %}
+          <div class="alert {% if msg.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+  {% include "includes/floating_widgets.html" %}
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
+

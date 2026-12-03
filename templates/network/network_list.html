@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Mạng lưới hoạt động — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Mạng lưới" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Hệ thống Mạng lưới Bảo hiểm Bảo Long</h1>
+    <p style="color:var(--bl-muted);">Hơn 46 công ty thành viên &amp; 230 điểm giao dịch trên toàn quốc.</p>
+
+    <div class="form-card" style="margin:16px 0;">
+      <form method="get" action="{% url 'network:list' %}" class="grid grid-3" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="network_province">Tỉnh / Thành phố</label>
+          <select id="network_province" name="province" data-wards-api="{% url 'network:wards_api' %}" data-ward-target="network_ward">
+            <option value="">-- Tất cả Tỉnh/Thành phố --</option>
+            {% for p in provinces %}
+              <option value="{{ p.id }}" {% if selected_province == p.id|stringformat:"s" %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="network_ward">Xã / Phường</label>
+          <select id="network_ward" name="ward">
+            <option value="">-- Tất cả Phường/Xã --</option>
+            {% for w in wards %}
+              <option value="{{ w.id }}" {% if selected_ward == w.id|stringformat:"s" %}selected{% endif %}>{{ w.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+          <a class="btn btn-outline" href="{% url 'network:list' %}">Đặt lại</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="grid grid-2">
+      {% for b in branches %}
+        <div class="card">
+          <div>
+            {% if b.is_headquarters %}<span class="hero-badge" style="background:var(--bl-gold-light);color:#7c5a10;">Trụ sở chính</span>{% endif %}
+            <h3 style="margin-top:6px;">{{ b.name }}</h3>
+            <p style="margin:4px 0;"><strong>Khu vực:</strong> {% if b.ward %}{{ b.ward.name }}, {% endif %}{{ b.province.name }}</p>
+            <p style="margin:4px 0;"><strong>Địa chỉ:</strong> {{ b.address }}</p>
+            <p style="margin:4px 0;"><strong>Điện thoại:</strong> {{ b.phone }} | <strong>Hotline:</strong> {{ b.hotline }}</p>
+          </div>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ b.latitude }},{{ b.longitude }}">Mở vị trí trong Google Maps</a>
+        </div>
+      {% empty %}
+        <div class="alert alert-error">Không tìm thấy chi nhánh phù hợp tại khu vực đã chọn.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

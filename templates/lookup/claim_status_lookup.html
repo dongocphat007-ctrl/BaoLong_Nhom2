@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Tra cứu tiến độ bồi thường — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Tra cứu tiến độ bồi thường" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      <a class="tab-btn" href="{% url 'lookup:certificate' %}">Tra cứu GCNBH</a>
+      <a class="tab-btn" href="{% url 'lookup:payment' %}">Tra cứu thanh toán</a>
+      <a class="tab-btn active" href="{% url 'lookup:claim_status' %}">Tra cứu tiến độ bồi thường</a>
+    </div>
+
+    <div class="form-card">
+      <h1>Tra cứu Tiến độ Hồ sơ Bồi thường</h1>
+      <form method="get" action="{% url 'lookup:claim_status' %}">
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="id_claim_code">Mã hồ sơ bồi thường *</label>
+            <input id="id_claim_code" type="text" name="claim_code" value="{{ claim_code }}" placeholder="Ví dụ: BT-20261202-0001">
+          </div>
+          <div class="form-group">
+            <label for="id_claim_phone">Số điện thoại *</label>
+            <input id="id_claim_phone" type="text" name="phone" value="{{ phone }}" placeholder="Ví dụ: 0901234567">
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Tra cứu</button>
+      </form>
+
+      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>{% endif %}
+
+      {% if result %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          <h3>Hồ sơ {{ result.claim_code }}</h3>
+          <p><strong>Người yêu cầu:</strong> {{ result.full_name }} ({{ result.phone }})</p>
+          <p><strong>Tiêu đề:</strong> {{ result.title }}</p>
+          <p><strong>Trạng thái xử lý:</strong> {{ result.get_status_display }} (Ngày gửi: {{ result.created_at|date:"d/m/Y H:i" }})</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

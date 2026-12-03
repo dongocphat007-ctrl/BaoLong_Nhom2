@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Cổng tra cứu Thanh toán — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Tra cứu thanh toán" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      <a class="tab-btn" href="{% url 'lookup:certificate' %}">Tra cứu GCNBH</a>
+      <a class="tab-btn active" href="{% url 'lookup:payment' %}">Tra cứu thanh toán</a>
+      <a class="tab-btn" href="{% url 'lookup:claim_status' %}">Tra cứu tiến độ bồi thường</a>
+    </div>
+
+    <div class="form-card">
+      <h1>Cổng Thanh toán Hợp đồng Bảo hiểm</h1>
+      <form method="get" action="{% url 'lookup:payment' %}">
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="id_contract_number">Số hợp đồng *</label>
+            <input id="id_contract_number" type="text" name="contract_number" value="{{ contract_number }}" placeholder="Ví dụ: HD-2026-001">
+          </div>
+          <div class="form-group">
+            <label for="id_lookup_code">Mã số tra cứu *</label>
+            <input id="id_lookup_code" type="text" name="lookup_code" value="{{ lookup_code }}" placeholder="Ví dụ: PAY-2026-001">
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Tra cứu</button>
+      </form>
+
+      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>{% endif %}
+
+      {% if result %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          <h3>Kết quả tra cứu thanh toán</h3>
+          <p><strong>Số hợp đồng:</strong> {{ result.contract_number }} (Mã tra cứu: {{ result.lookup_code }})</p>
+          <p><strong>Khách hàng:</strong> {{ result.holder_name }}</p>
+          <p><strong>Số tiền:</strong> {{ result.amount|intcomma:False }} VNĐ | <strong>Ngày thanh toán:</strong> {{ result.paid_at|date:"d/m/Y H:i" }}</p>
+          <p><strong>Trạng thái:</strong> {{ result.status }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

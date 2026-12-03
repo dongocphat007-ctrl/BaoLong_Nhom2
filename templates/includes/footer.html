@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid grid-4">
+      <div>
+        <h4>Giới thiệu</h4>
+        <p><a href="{% url 'cms:about' %}#about-1">Giới thiệu chung</a></p>
+        <p><a href="{% url 'cms:about' %}#about-2">Tầm nhìn - Sứ mệnh</a></p>
+        <p><a href="{% url 'cms:about' %}#about-3">Lịch sử hình thành</a></p>
+        <p><a href="{% url 'cms:about' %}#about-4">Cơ cấu tổ chức</a></p>
+        <p><a href="{% url 'cms:about' %}#about-6">Thành tựu đạt được</a></p>
+      </div>
+      <div>
+        <h4>Sản phẩm &amp; Dịch vụ</h4>
+        <p><a href="{% url 'products:personal_list' %}">Sản phẩm cá nhân</a></p>
+        <p><a href="{% url 'products:enterprise_list' %}">Sản phẩm doanh nghiệp</a></p>
+        <p><a href="{% url 'products:online_list' %}">Sản phẩm môi trường mạng</a></p>
+        <p><a href="{% url 'orders:portal_home' %}">Bảo Tâm An trực tuyến</a></p>
+        <p><a href="{% url 'claims:overview' %}">Bồi thường</a></p>
+      </div>
+      <div>
+        <h4>Nhà đầu tư</h4>
+        <p><a href="{% url 'investors:list' %}#section-1">Báo cáo tài chính</a></p>
+        <p><a href="{% url 'investors:list' %}#section-2">Báo cáo thường niên</a></p>
+        <p><a href="{% url 'investors:list' %}#section-3">Thông tin cổ đông</a></p>
+        <p><a href="{% url 'investors:list' %}#section-4">Báo cáo quản trị rủi ro</a></p>
+        <p><a href="{% url 'investors:list' %}#section-5">Điều lệ</a></p>
+      </div>
+      <div>
+        <h4>{{ site_setting.company_name }}</h4>
+        <p>{{ site_setting.address }}</p>
+        <p>ĐT: {{ site_setting.phone }}</p>
+        <p>Hotline: {{ site_setting.hotline }}</p>
+        <p>Email: {{ site_setting.email }}</p>
+        <p>
+          <a href="{{ site_setting.facebook_url }}" target="_blank" rel="noopener">Facebook</a> |
+          <a href="{{ site_setting.youtube_url }}" target="_blank" rel="noopener">YouTube</a> |
+          <a href="{% url 'core:sitemap' %}">{{ t.sitemap }}</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>{{ site_setting.license_info }}</span>
+      <span>BaoLong_Nhom2 — Django Educational Project</span>
+    </div>
+  </div>
+</footer>
+

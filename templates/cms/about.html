@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Giới thiệu — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Giới thiệu" %}
+{% endblock %}
+{% block content %}
+<section class="hero-slider">
+  <div class="hero-slide theme-navy active" style="min-height:240px;">
+    <div class="container">
+      <span class="hero-badge">Từ năm 1995</span>
+      <h1>CHÚNG TÔI ĐÃ TRẢI QUA HƠN 30 NĂM HÌNH THÀNH VÀ PHÁT TRIỂN</h1>
+      <p>Tổng Công ty Cổ phần Bảo hiểm Bảo Long — Đồng hành, Đồng chia sẻ.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about-1" class="section">
+  <div class="container">
+    <h2 class="section-title">Giới thiệu chung về Công ty</h2>
+    <div class="section-line"></div>
+    <p style="max-width:900px;margin:0 auto;text-align:center;">
+      Thành lập ngày 11/07/1995, Tổng Công ty Cổ phần Bảo hiểm Bảo Long là doanh nghiệp bảo hiểm phi nhân thọ cổ phần đầu tiên tại Việt Nam, sở hữu mạng lưới rộng khắp với 46+ công ty thành viên và hơn 230 điểm giao dịch trên cả nước.
+    </p>
+  </div>
+</section>
+
+<section id="about-2" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Tầm nhìn - Sứ mệnh - Giá trị cốt lõi</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Tầm nhìn</h3><p>Trở thành doanh nghiệp bảo hiểm phi nhân thọ hàng đầu Việt Nam về chất lượng dịch vụ và chuyển đổi số.</p></div>
+      <div class="card"><h3>Sứ mệnh</h3><p>Cung cấp giải pháp quản trị rủi ro toàn diện, bảo vệ tài chính cho cá nhân và doanh nghiệp.</p></div>
+      <div class="card"><h3>Giá trị cốt lõi</h3><p>Chuyên nghiệp — Tận tâm — Minh bạch — Đồng hành và Đồng chia sẻ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about-3" class="section">
+  <div class="container">
+    <h2 class="section-title">Lịch sử hình thành</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-3">
+      {% for m in milestones %}
+        <div class="card">
+          <span class="hero-badge" style="background:var(--bl-gold-light);color:#7c5a10;">Năm {{ m.year }}</span>
+          <h3 style="margin-top:8px;">{{ m.title }}</h3>
+          <p style="color:var(--bl-muted);font-size:14px;">{{ m.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about-4" class="section section-alt" data-tab-group>
+  <div class="container">
+    <h2 class="section-title">Cơ cấu tổ chức</h2>
+    <div class="section-line"></div>
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" data-tab-target="org-hdqt">HỘI ĐỒNG QUẢN TRỊ</button>
+      <button class="tab-btn" type="button" data-tab-target="org-bks">BAN KIỂM SOÁT</button>
+      <button class="tab-btn" type="button" data-tab-target="org-btgd">BAN TỔNG GIÁM ĐỐC</button>
+    </div>
+
+    <div id="org-hdqt" class="tab-panel active">
+      <div class="grid grid-3">
+        {% for mem in hdqt %}
+          <div class="card">
+            <h3>{{ mem.full_name }}</h3>
+            <p style="color:var(--bl-gold);font-weight:600;">{{ mem.position }}</p>
+            <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:10px;">
+              <p><strong>Trình độ:</strong> {{ mem.qualification }}</p>
+              <p><strong>Kinh nghiệm:</strong> {{ mem.experience }}</p>
+            </div>
+            <button class="btn btn-outline" type="button" data-bio-toggle>XEM THÊM</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="org-bks" class="tab-panel">
+      <div class="grid grid-3">
+        {% for mem in bks %}
+          <div class="card">
+            <h3>{{ mem.full_name }}</h3>
+            <p style="color:var(--bl-gold);font-weight:600;">{{ mem.position }}</p>
+            <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:10px;">
+              <p><strong>Trình độ:</strong> {{ mem.qualification }}</p>
+              <p><strong>Kinh nghiệm:</strong> {{ mem.experience }}</p>
+            </div>
+            <button class="btn btn-outline" type="button" data-bio-toggle>XEM THÊM</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="org-btgd" class="tab-panel">
+      <div class="grid grid-3">
+        {% for mem in btgd %}
+          <div class="card">
+            <h3>{{ mem.full_name }}</h3>
+            <p style="color:var(--bl-gold);font-weight:600;">{{ mem.position }}</p>
+            <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:10px;">
+              <p><strong>Trình độ:</strong> {{ mem.qualification }}</p>
+              <p><strong>Kinh nghiệm:</strong> {{ mem.experience }}</p>
+            </div>
+            <button class="btn btn-outline" type="button" data-bio-toggle>XEM THÊM</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about-6" class="section">
+  <div class="container">
+    <h2 class="section-title">Thành tựu đạt được</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-2">
+      {% for aw in awards %}
+        <div class="card">
+          <h3>{{ aw.year }} — {{ aw.title }}</h3>
+          <p style="color:var(--bl-muted);">{{ aw.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

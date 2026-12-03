@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Nhà đầu tư — Bảo hiểm Bảo Long{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label="Nhà đầu tư" %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Quan hệ Cổ đông &amp; Nhà đầu tư</h1>
+
+    <div class="form-card" style="margin:16px 0;">
+      <form method="get" action="{% url 'investors:list' %}" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;">
+        <div class="form-group" style="margin-bottom:0;min-width:180px;">
+          <label for="ir_year">Lọc theo Năm</label>
+          <select id="ir_year" name="year" onchange="this.form.submit()">
+            <option value="">Tất cả năm</option>
+            {% for yr in available_years %}
+              <option value="{{ yr }}" {% if selected_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;min-width:220px;">
+          <label for="ir_category">Chuyên mục</label>
+          <select id="ir_category" name="category" onchange="this.form.submit()">
+            <option value="">Tất cả chuyên mục</option>
+            {% for block in section_blocks %}
+              <option value="{{ block.code }}" {% if selected_category == block.code %}selected{% endif %}>{{ block.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <a class="btn btn-outline" href="{% url 'investors:list' %}">Xem tất cả</a>
+      </form>
+    </div>
+
+    {% for block in section_blocks %}
+      <div id="{{ block.anchor }}" style="margin-top:32px;">
+        <h2>{{ block.label }}</h2>
+        <div class="grid grid-2">
+          {% for doc in block.documents %}
+            <div class="card">
+              <div>
+                <small style="color:var(--bl-gold);font-weight:700;">Năm {{ doc.year }} • Công bố: {{ doc.published_date|date:"d/m/Y" }}</small>
+                <h3 style="margin:6px 0;">{{ doc.title }}</h3>
+                {% if doc.summary %}<p style="color:var(--bl-muted);font-size:14px;">{{ doc.summary }}</p>{% endif %}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                {% if doc.pdf_file %}
+                  <a class="btn btn-primary" href="{{ doc.pdf_file.url }}" target="_blank">Tải tài liệu PDF</a>
+                {% elif doc.external_url %}
+                  <a class="btn btn-outline" href="{{ doc.external_url }}" target="_blank" rel="noopener">Mở báo cáo trực tuyến</a>
+                {% else %}
+                  <span style="color:var(--bl-muted);font-size:13px;">Tài liệu lưu trữ nội bộ</span>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p style="color:var(--bl-muted);">Không có tài liệu phù hợp với bộ lọc năm đã chọn.</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
