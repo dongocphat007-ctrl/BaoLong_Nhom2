@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}{{ t.about }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.about %}
+{% endblock %}
+{% block content %}
+<section class="hero-bctn" style="padding:46px 0 58px;">
+  <div class="hero-wireframe-bg" data-parallax="0.14" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path data-scroll-draw d="M0 300 L310 180 L690 260 L1060 110 L1440 200" stroke="var(--bl-gold-1)" stroke-width="1.4" stroke-opacity="0.45"/>
+      <polygon data-scroll-draw points="1120,40 1320,120 1240,290 1010,220" stroke="var(--bl-primary)" stroke-opacity="0.2" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="container hero-stage" style="min-height:240px;">
+    <div class="hero-slides-col">
+      <div class="hero-badge-row">
+        <span class="hero-badge">{{ t.about_since }}</span>
+        <span class="hero-season-chip">{{ active_theme.badge_label|tr:current_lang }}</span>
+      </div>
+      <div class="hero-script">{{ t.about_script }}</div>
+      <h1 class="hero-display" data-letter-reveal style="font-size:clamp(26px,3vw,38px);">{{ t.about_display }}</h1>
+      <p class="hero-sub" style="margin-bottom:0;">{{ t.about_sub }}</p>
+    </div>
+    <div class="hero-visual-col">
+      <div class="hero-medallion" data-tilt-card style="width:240px;height:240px;">
+        <svg class="hero-ring-outer bl-spin-slow" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+          <circle cx="180" cy="180" r="168" stroke="var(--bl-gold-1)" stroke-width="1.4" stroke-dasharray="6 8"/>
+          <polygon points="180,14 295,62 346,180 295,298 180,346 65,298 14,180 65,62" stroke="var(--bl-gold-2)" stroke-width="1.2" stroke-opacity="0.6"/>
+        </svg>
+        <div class="hero-medallion-core" style="width:144px;height:144px;">
+          <span class="hero-core-num" style="font-size:40px;"><span data-count-target="31">31</span><sup>+</sup></span>
+          <span class="hero-core-label">{% if current_lang == 'en' %}YEARS STRONG{% else %}NĂM VỮNG VÀNG{% endif %}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav id="bl-floating-nav" class="bl-floating-nav" aria-label="{{ t.about }}">
+  <a href="#about-1" class="fnav-pill active" data-spy-link>{{ t.footer_about_general }}</a>
+  <a href="#about-2" class="fnav-pill" data-spy-link>{{ t.footer_about_vision }}</a>
+  <a href="#about-3" class="fnav-pill" data-spy-link>{{ t.footer_about_history }}</a>
+  <a href="#about-4" class="fnav-pill" data-spy-link>{{ t.footer_about_org }}</a>
+  <a href="#about-6" class="fnav-pill" data-spy-link>{{ t.footer_about_awards }}</a>
+</nav>
+
+<section id="about-1" class="section">
+  <div class="container">
+    <div class="bl-section-head js-reveal">
+      <span class="bl-eyebrow">{% if current_lang == 'en' %}COMPANY PROFILE{% else %}TỔNG QUAN DOANH NGHIỆP{% endif %}</span>
+      <h2 class="section-title">{{ t.about_general_title }}</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="card card-luxury js-reveal" style="max-width:940px;margin:0 auto;text-align:center;">
+      <p style="margin:0;font-size:16px;color:var(--bl-text);">
+        {{ t.about_general_body }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="about-2" class="section section-alt">
+  <div class="container">
+    <div class="bl-section-head js-reveal">
+      <span class="bl-eyebrow">{% if current_lang == 'en' %}GUIDING PRINCIPLES{% else %}KIM CHỈ NAM PHÁT TRIỂN{% endif %}</span>
+      <h2 class="section-title">{{ t.about_vmv_title }}</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card card-luxury js-reveal">
+        <div>
+          <div class="card-top-row"><span class="card-cat-pill">{{ t.about_vision_pill }}</span><span class="item-cta">01</span></div>
+          <h3>{{ t.about_vision_h }}</h3>
+          <p class="card-summary" style="margin-bottom:0;">{{ t.about_vision_p }}</p>
+        </div>
+      </div>
+      <div class="card card-luxury js-reveal">
+        <div>
+          <div class="card-top-row"><span class="card-cat-pill">{{ t.about_mission_pill }}</span><span class="item-cta">02</span></div>
+          <h3>{{ t.about_mission_h }}</h3>
+          <p class="card-summary" style="margin-bottom:0;">{{ t.about_mission_p }}</p>
+        </div>
+      </div>
+      <div class="card card-luxury js-reveal">
+        <div>
+          <div class="card-top-row"><span class="card-cat-pill">{{ t.about_values_pill }}</span><span class="item-cta">03</span></div>
+          <h3>{{ t.about_values_h }}</h3>
+          <p class="card-summary" style="margin-bottom:0;">{{ t.about_values_p }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about-3" class="section">
+  <div class="container">
+    <div class="bl-section-head js-reveal">
+      <span class="bl-eyebrow">{{ t.about_history_eye }}</span>
+      <h2 class="section-title">{{ t.footer_about_history }}</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="bl-timeline">
+      {% for m in milestones %}
+        <div class="bl-timeline-item js-reveal">
+          <span class="bl-timeline-dot" aria-hidden="true"></span>
+          <div class="card card-luxury">
+            <div>
+              <span class="hero-badge" style="background:var(--bl-gold-light);color:#7c5a10;">{% if current_lang == 'en' %}Year {{ m.year }}{% else %}Năm {{ m.year }}{% endif %}</span>
+              <h3 style="margin-top:8px;">{{ m.title|tr:current_lang }}</h3>
+              <p class="card-summary" style="margin-bottom:0;">{{ m.description|tr:current_lang }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about-4" class="section section-alt" data-tab-group>
+  <div class="container">
+    <div class="bl-section-head js-reveal">
+      <span class="bl-eyebrow">{{ t.about_org_eye }}</span>
+      <h2 class="section-title">{{ t.footer_about_org }}</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" data-tab-target="org-hdqt">{{ t.about_tab_hdqt }}</button>
+      <button class="tab-btn" type="button" data-tab-target="org-bks">{{ t.about_tab_bks }}</button>
+      <button class="tab-btn" type="button" data-tab-target="org-btgd">{{ t.about_tab_btgd }}</button>
+    </div>
+
+    <div id="org-hdqt" class="tab-panel active">
+      <div class="grid grid-3">
+        {% for mem in hdqt %}
+          <div class="card card-luxury js-reveal">
+            <div>
+              <h3>{{ mem.full_name|tr:current_lang }}</h3>
+              <p style="color:var(--bl-gold-2);font-weight:700;">{{ mem.position|tr:current_lang }}</p>
+              <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:12px;">
+                <p><strong>{{ t.about_qual }}</strong> {{ mem.qualification|tr:current_lang }}</p>
+                <p><strong>{{ t.about_exp }}</strong> {{ mem.experience|tr:current_lang }}</p>
+              </div>
+            </div>
+            <button class="btn btn-outline-pill" type="button" data-bio-toggle>{{ t.about_toggle_more }}</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="org-bks" class="tab-panel">
+      <div class="grid grid-3">
+        {% for mem in bks %}
+          <div class="card card-luxury">
+            <div>
+              <h3>{{ mem.full_name|tr:current_lang }}</h3>
+              <p style="color:var(--bl-gold-2);font-weight:700;">{{ mem.position|tr:current_lang }}</p>
+              <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:12px;">
+                <p><strong>{{ t.about_qual }}</strong> {{ mem.qualification|tr:current_lang }}</p>
+                <p><strong>{{ t.about_exp }}</strong> {{ mem.experience|tr:current_lang }}</p>
+              </div>
+            </div>
+            <button class="btn btn-outline-pill" type="button" data-bio-toggle>{{ t.about_toggle_more }}</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="org-btgd" class="tab-panel">
+      <div class="grid grid-3">
+        {% for mem in btgd %}
+          <div class="card card-luxury">
+            <div>
+              <h3>{{ mem.full_name|tr:current_lang }}</h3>
+              <p style="color:var(--bl-gold-2);font-weight:700;">{{ mem.position|tr:current_lang }}</p>
+              <div style="display:none;font-size:13.5px;color:var(--bl-muted);margin-bottom:12px;">
+                <p><strong>{{ t.about_qual }}</strong> {{ mem.qualification|tr:current_lang }}</p>
+                <p><strong>{{ t.about_exp }}</strong> {{ mem.experience|tr:current_lang }}</p>
+              </div>
+            </div>
+            <button class="btn btn-outline-pill" type="button" data-bio-toggle>{{ t.about_toggle_more }}</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about-6" class="section">
+  <div class="container">
+    <div class="bl-section-head js-reveal">
+      <span class="bl-eyebrow">{% if current_lang == 'en' %}PRESTIGIOUS RECOGNITION{% else %}GHI NHẬN UY TÍN{% endif %}</span>
+      <h2 class="section-title">{{ t.footer_about_awards }}</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid grid-auto">
+      {% for aw in awards %}
+        <div class="card card-luxury js-reveal">
+          <div>
+            <div class="card-top-row"><span class="card-cat-pill">{% if current_lang == 'en' %}Year {{ aw.year }}{% else %}Năm {{ aw.year }}{% endif %}</span><span class="item-cta">{{ forloop.counter|stringformat:"02d" }}</span></div>
+            <h3>{{ aw.year }} — {{ aw.title|tr:current_lang }}</h3>
+            <p class="card-summary" style="margin-bottom:0;">{{ aw.description|tr:current_lang }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+  <h1>Điều Phối Giao Diện &amp; Hiệu Ứng Theo Mùa — Bảo Long</h1>
+  <div style="margin:14px 0 18px;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 60%,#fef9c3 100%);border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(15,23,42,0.06);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      {% if live_artwork_url %}
+        <img src="{{ live_artwork_url }}" alt="{{ live_theme.name }}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e0c25c;box-shadow:0 4px 12px rgba(20,97,135,0.2);">
+      {% endif %}
+      <div>
+        <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:#a88742;font-weight:700;">
+          ĐANG HIỂN THỊ TRÊN TOÀN WEBSITE
+        </div>
+        <div style="font-size:16px;font-weight:800;color:#146187;margin:2px 0;">
+          {{ live_theme.name }}
+        </div>
+        <div style="font-size:12.5px;color:#475569;">
+          Nhân viên chỉ cần bấm <strong>▶ Phát ngay</strong> tại mùa muốn bật (hoặc trả về lịch tự động ngày/tháng), có thể chỉnh hiệu ứng hạt, linh vật, màu sắc và bấm Lưu.
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <form method="post" action="{{ restore_auto_url }}" style="margin:0;">
+        {% csrf_token %}
+        <button type="submit" style="background:#146187;color:#fff;border:0;padding:8px 14px;border-radius:99px;font-weight:700;cursor:pointer;font-size:12.5px;">
+          ↺ Tự động theo Lịch Mùa
+        </button>
+      </form>
+      <a href="{{ sitesetting_admin_url }}" style="background:#ffffff;color:#146187;border:1px solid #146187;padding:7px 14px;border-radius:99px;font-weight:700;font-size:12.5px;text-decoration:none;">
+        ⚙ Cấu hình Linh vật Năm &amp; Bật/Tắt Hiệu ứng
+      </a>
+      <a href="/" target="_blank" rel="noopener" style="background:#a88742;color:#fff;padding:8px 14px;border-radius:99px;font-weight:700;font-size:12.5px;text-decoration:none;">
+        🌐 Mở Website xem thực tế ↗
+      </a>
+    </div>
+  </div>
+{% endblock %}

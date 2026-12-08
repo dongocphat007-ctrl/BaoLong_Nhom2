@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}{{ t.recruitment }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.recruitment %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>{{ t.job_title_h1 }}</h1>
+
+    <div class="form-card" style="margin:16px 0;">
+      <form method="get" action="{% url 'recruitment:job_list' %}" class="grid grid-3" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="job_loc">{{ t.job_loc_label }}</label>
+          <select id="job_loc" name="location">
+            <option value="">{{ t.job_loc_all }}</option>
+            {% for loc in locations %}
+              <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc|tr:current_lang }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="job_year">{{ t.job_year_label }}</label>
+          <select id="job_year" name="year">
+            <option value="">{{ t.job_year_all }}</option>
+            {% for yr in years %}
+              <option value="{{ yr }}" {% if selected_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" type="submit">{{ t.search_btn }}</button>
+          <a class="btn btn-outline" href="{% url 'recruitment:job_list' %}">{{ t.all }}</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>{{ t.job_no }}</th><th>{{ t.job_pos }}</th><th>{{ t.job_loc_label }}</th><th>{{ t.job_sub_unit }}</th><th>{{ t.job_deadline }}</th><th>{{ t.job_action }}</th></tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td><strong>{{ forloop.counter|stringformat:"02d" }}</strong></td>
+              <td><strong>{{ job.title|tr:current_lang }}</strong></td>
+              <td>{{ job.location|tr:current_lang }}</td>
+              <td>{{ job.submission_unit|tr:current_lang }}</td>
+              <td>{{ job.deadline|date:"d/m/Y" }}</td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-primary" type="button" data-job-toggle="job-panel-{{ job.pk }}">{{ t.job_open_inline }}</button>
+                <a class="btn btn-outline" href="{{ job.get_absolute_url }}">{{ t.job_open_page }}</a>
+              </td>
+            </tr>
+            <tr id="job-panel-{{ job.pk }}" class="job-accordion-row">
+              <td colspan="6">
+                <div class="job-accordion-box">
+                  <p style="margin-top:0;color:var(--bl-muted);">
+                    <strong>{{ t.job_loc_label }}:</strong> {{ job.location|tr:current_lang }} |
+                    <strong>{{ t.job_sub_unit }}:</strong> {{ job.submission_unit|tr:current_lang }} |
+                    <strong>{{ t.job_email_label }}:</strong> {{ job.apply_email }}
+                  </p>
+                  <div class="grid grid-2" style="margin-bottom:16px;">
+                    <div>
+                      <h4 style="margin:0 0 6px;color:var(--bl-primary);">{{ t.job_req }}</h4>
+                      <p style="white-space:pre-line;margin:0;font-size:14px;">{{ job.requirements|tr:current_lang }}</p>
+                    </div>
+                    <div>
+                      <h4 style="margin:0 0 6px;color:var(--bl-primary);">{{ t.job_desc }}</h4>
+                      <p style="white-space:pre-line;margin:0;font-size:14px;">{{ job.description|tr:current_lang }}</p>
+                    </div>
+                  </div>
+                  <div class="form-card" style="padding:18px;background:#fafbfc;">
+                    <h4 style="margin-top:0;color:var(--bl-primary);">{{ t.job_form_h2 }}</h4>
+                    <form method="post" action="{{ job.get_absolute_url }}" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <input type="hidden" name="from_list" value="1">
+                      <div class="grid grid-3">
+                        <div class="form-group">
+                          <label for="job-{{ job.pk }}-full_name">{{ apply_form.full_name.label }}</label>
+                          <input id="job-{{ job.pk }}-full_name" type="text" name="full_name" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="job-{{ job.pk }}-phone">{{ apply_form.phone.label }}</label>
+                          <input id="job-{{ job.pk }}-phone" type="text" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="job-{{ job.pk }}-email">{{ apply_form.email.label }}</label>
+                          <input id="job-{{ job.pk }}-email" type="email" name="email" required>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="job-{{ job.pk }}-message">{{ apply_form.message.label }}</label>
+                        <textarea id="job-{{ job.pk }}-message" name="message" rows="2"></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="job-{{ job.pk }}-cv">{{ apply_form.cv_file.label }}</label>
+                        <input id="job-{{ job.pk }}-cv" type="file" name="cv_file" accept=".rar,.zip,.doc,.docx,.pdf" required>
+                      </div>
+                      <div class="form-group">
+                        <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+                          <input id="job-{{ job.pk }}-privacy" type="checkbox" name="agreed_privacy" required>
+                          <span>{{ t.job_agree_pre }} <a href="{% url 'cms:policy' %}" target="_blank">{{ t.job_agree_link }}</a>.</span>
+                        </label>
+                      </div>
+                      <button class="btn btn-primary" type="submit">{{ t.job_submit_cv }}</button>
+                    </form>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6">{{ t.job_empty }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if hr_news %}
+      <div style="margin-top:36px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <h2 style="margin:0;color:var(--bl-primary);">{{ t.hr_news_h }}</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline" type="button" data-hr-prev aria-label="Previous">‹</button>
+            <button class="btn btn-outline" type="button" data-hr-next aria-label="Next">›</button>
+          </div>
+        </div>
+        <div id="hrNewsCarousel" class="hr-carousel-track">
+          {% for art in hr_news %}
+            <div class="card hr-carousel-card">
+              <div>
+                <small class="news-meta">{{ art.category.name|tr:current_lang }} • {{ art.published_at|date:"d/m/Y" }}</small>
+                <h3 style="margin:6px 0;font-size:16px;">{{ art.title|tr:current_lang }}</h3>
+                <p style="color:var(--bl-muted);font-size:13.5px;">{{ art.summary|tr:current_lang|truncatewords:22 }}</p>
+              </div>
+              <a class="btn btn-outline" href="{{ art.get_absolute_url }}">{{ t.view_detail }}</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="card" style="margin-top:28px;border-left:4px solid var(--bl-gold-1);">
+      <h2 style="margin-top:0;color:var(--bl-primary);">{{ t.hr_policy_h }}</h2>
+      <p style="font-style:italic;color:var(--bl-gold-2);font-weight:700;margin-bottom:8px;">{{ t.hr_policy_quote }}</p>
+      <p style="margin-bottom:0;color:var(--bl-text);">{{ t.hr_policy_body }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

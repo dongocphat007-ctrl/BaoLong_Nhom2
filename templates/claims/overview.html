@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t.claims }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.claims %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>{{ t.claim_title }}</h1>
+    <p style="color:var(--bl-muted);margin-bottom:6px;">{{ t.claim_motto }}</p>
+    <p style="color:var(--bl-muted);">
+      {{ t.claim_hotline_note }} <strong><a href="tel:{{ site_setting.hotline|cut:' ' }}">{{ site_setting.hotline }}</a></strong>
+      | Email: <a href="mailto:{{ site_setting.email }}">{{ site_setting.email }}</a>
+    </p>
+
+    <div class="grid grid-3" style="margin-top:20px;">
+      {% for g in guides %}
+        <div class="card">
+          <div>
+            <h3>{{ g.title|tr:current_lang }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ g.summary|tr:current_lang }}</p>
+          </div>
+          <a class="btn btn-primary" href="{{ g.get_absolute_url }}">{{ t.claim_view_guide }}</a>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% include "claims/_claim_form.html" with submit_label=t.claim_submit_btn %}
+  </div>
+</section>
+{% endblock %}

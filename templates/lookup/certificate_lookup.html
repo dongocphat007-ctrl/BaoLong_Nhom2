@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ t.lookup_cert_title }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.lookup_info %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:860px;">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      <a class="tab-btn active" href="{% url 'lookup:certificate' %}">{{ t.lookup_info }}</a>
+      <a class="tab-btn" href="{% url 'lookup:payment' %}">{{ t.lookup_payment }}</a>
+      <a class="tab-btn" href="{% url 'lookup:claim_status' %}">{{ t.lookup_claim }}</a>
+    </div>
+
+    <div class="form-card">
+      <h1>{{ t.lookup_cert_title }}</h1>
+      <form method="get" action="{% url 'lookup:certificate' %}">
+        <div class="form-group">
+          <label for="id_cert_type">{{ t.lookup_select_type }}</label>
+          <select id="id_cert_type" name="cert_type" onchange="this.form.submit()">
+            <option value="vehicle" {% if cert_type == 'vehicle' %}selected{% endif %}>{{ t.lookup_vehicle }}</option>
+            <option value="person" {% if cert_type == 'person' %}selected{% endif %}>{{ t.lookup_person }}</option>
+          </select>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="id_cert_number">{{ t.lookup_cert_num }}</label>
+            <input id="id_cert_number" type="text" name="cert_number" value="{{ cert_number }}" placeholder="{{ t.lookup_cert_ph }}">
+          </div>
+          <div class="form-group">
+            <label for="id_holder_name">{% if cert_type == 'vehicle' %}{{ t.lookup_holder_vehicle }}{% else %}{{ t.lookup_holder_person }}{% endif %}</label>
+            <input id="id_holder_name" type="text" name="holder_name" value="{{ holder_name }}">
+          </div>
+
+          {% if cert_type == 'vehicle' %}
+            <div class="form-group">
+              <label for="id_license_plate">{{ t.lookup_plate }}</label>
+              <input id="id_license_plate" type="text" name="license_plate" value="{{ license_plate }}" placeholder="{{ t.lookup_plate_ph }}">
+            </div>
+            <div class="form-group">
+              <label for="id_chassis_number">{{ t.lookup_chassis }}</label>
+              <input id="id_chassis_number" type="text" name="chassis_number" value="{{ chassis_number }}">
+            </div>
+            <div class="form-group">
+              <label for="id_engine_number">{{ t.lookup_engine }}</label>
+              <input id="id_engine_number" type="text" name="engine_number" value="{{ engine_number }}">
+            </div>
+          {% else %}
+            <div class="form-group">
+              <label for="id_type_select">{{ t.lookup_id_type }}</label>
+              <select id="id_type_select" name="id_type">
+                <option value="">{{ t.lookup_all_opt }}</option>
+                <option value="CCCD/CMND" {% if id_type == 'CCCD/CMND' %}selected{% endif %}>{% if current_lang == 'en' %}National ID / CCCD{% else %}CCCD / CMND{% endif %}</option>
+                <option value="Hộ chiếu" {% if id_type == 'Hộ chiếu' %}selected{% endif %}>{{ t.lookup_passport }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="id_number_input">{{ t.lookup_id_num }}</label>
+              <input id="id_number_input" type="text" name="id_number" value="{{ id_number }}">
+            </div>
+          {% endif %}
+        </div>
+        <button class="btn btn-primary" type="submit" name="submit" value="1">{{ t.lookup_btn }}</button>
+      </form>
+
+      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error|tr:current_lang }}</div>{% endif %}
+
+      {% if result %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          <h3>{{ t.lookup_cert_res }} {{ result.cert_number }}</h3>
+          <p><strong>{{ t.lookup_type }}</strong> {{ result.get_cert_type_display|tr:current_lang }} | <strong>{{ t.lookup_prod }}</strong> {{ result.product_name|tr:current_lang }}</p>
+          <p><strong>{{ t.lookup_holder_res }}</strong> {{ result.holder_name|tr:current_lang }}</p>
+          {% if result.cert_type == 'vehicle' %}
+            <p><strong>{{ t.lookup_plate }}:</strong> {{ result.license_plate }} | <strong>{{ t.lookup_chassis }}:</strong> {{ result.chassis_number }} | <strong>{{ t.lookup_engine }}:</strong> {{ result.engine_number }}</p>
+          {% else %}
+            <p><strong>{{ t.lookup_id_res }}</strong> {{ result.id_type|tr:current_lang }} — {{ result.id_number }}</p>
+          {% endif %}
+          <p><strong>{{ t.lookup_valid }}</strong> {{ result.valid_from|date:"d/m/Y" }} → {{ result.valid_to|date:"d/m/Y" }} | <strong>{{ t.lookup_status }}</strong> {{ result.status|tr:current_lang }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

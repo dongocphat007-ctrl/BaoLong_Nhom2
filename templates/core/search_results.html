@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t.search_btn }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.search_btn %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <h1>{{ t.search_title }}</h1>
+    <form action="{% url 'core:search' %}" method="get" style="display:flex;gap:10px;margin:16px 0;">
+      <input type="text" name="q" value="{{ query }}" placeholder="{{ t.search_input_ph }}" style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:6px;">
+      <button class="btn btn-primary" type="submit">{{ t.search_btn }}</button>
+    </form>
+
+    {% if query %}
+      <p style="color:var(--bl-muted);">
+        {{ t.search_found }} <strong>{{ total_count }}</strong> {{ t.search_results_for }} "<strong>{{ query }}</strong>" ({{ elapsed }} {{ t.search_seconds }})
+      </p>
+      {% for item in page_obj %}
+        <div class="card" style="margin-bottom:12px;">
+          <small style="color:var(--bl-gold);font-weight:700;">{{ item.section }}</small>
+          <h3 style="margin:4px 0;"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+          <p style="margin:0;color:var(--bl-muted);font-size:14px;">{{ item.snippet }}</p>
+        </div>
+      {% empty %}
+        <div class="alert alert-error">{{ t.search_none }} "{{ query }}".</div>
+      {% endfor %}
+      {% include "includes/pagination.html" with page_obj=page_obj query_prefix="q="|add:query %}
+    {% else %}
+      <p style="color:var(--bl-muted);">{{ t.search_hint }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ guide.title|tr:current_lang }} — {{ t.claims }}{% endblock %}
+{% block breadcrumb %}
+  {% url 'claims:overview' as claim_url %}
+  {% include "includes/breadcrumb.html" with parent_label=t.claims parent_url=claim_url current_label=guide.title|tr:current_lang %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="tab-bar" style="justify-content:flex-start;">
+      {% for g in guides %}
+        <a class="tab-btn {% if g.pk == guide.pk %}active{% endif %}" href="{{ g.get_absolute_url }}">{{ g.title|tr:current_lang }}</a>
+      {% endfor %}
+    </div>
+
+    <h1>{{ guide.title|tr:current_lang }}</h1>
+    <p style="color:var(--bl-muted);margin-bottom:6px;">{{ guide.summary|tr:current_lang }}</p>
+    <p style="color:var(--bl-muted);font-size:13.5px;">
+      <strong>{{ t.claim_effective_label }}:</strong> {{ guide.effective_date|date:"d/m/Y" }} |
+      {{ t.claim_hotline_note }} <strong><a href="tel:{{ site_setting.hotline|cut:' ' }}">{{ site_setting.hotline }}</a></strong> |
+      Email: <a href="mailto:{{ site_setting.email }}">{{ site_setting.email }}</a>
+    </p>
+
+    <div class="grid grid-2" style="margin-top:20px;">
+      <div class="card">
+        <div>
+          <h3>{{ t.claim_steps_h }}</h3>
+          <p style="white-space:pre-line;">{{ guide.steps_content|tr:current_lang }}</p>
+        </div>
+        <a
+          class="btn btn-outline"
+          href="{% if guide.process_pdf %}{{ guide.process_pdf.url }}{% else %}{% url 'claims:download_process_pdf' guide.slug %}{% endif %}"
+          target="_blank"
+          rel="noopener"
+        >{{ t.claim_pdf_process }}</a>
+      </div>
+      <div class="card">
+        <div>
+          <h3>{{ t.claim_docs_h }}</h3>
+          <p style="white-space:pre-line;">{{ guide.documents_required|tr:current_lang }}</p>
+        </div>
+        <a
+          class="btn btn-outline"
+          href="{% if guide.checklist_pdf %}{{ guide.checklist_pdf.url }}{% else %}{% url 'claims:download_checklist_pdf' guide.slug %}{% endif %}"
+          target="_blank"
+          rel="noopener"
+        >{{ t.claim_pdf_docs }}</a>
+      </div>
+    </div>
+
+    {% if form_files %}
+      <div class="card" style="margin-top:20px;">
+        <h3>{{ t.claim_forms_h }}</h3>
+        <ul style="margin-bottom:0;">
+          {% for f in form_files %}
+            <li style="margin-bottom:8px;">
+              <strong>{{ f.form_code|tr:current_lang }}</strong> — {{ f.title|tr:current_lang }}
+              (<a
+                href="{% if f.doc_file %}{{ f.doc_file.url }}{% else %}{% url 'claims:download_form' f.pk %}{% endif %}"
+                target="_blank"
+                rel="noopener"
+              >{{ t.claim_download_form }}</a>)
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% include "claims/_claim_form.html" with submit_label=t.claim_submit_short %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name|tr:current_lang }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% if product.category.group_type == "ca-nhan" %}
+    {% url 'products:personal_list' as cat_url %}
+  {% else %}
+    {% url 'products:enterprise_list' as cat_url %}
+  {% endif %}
+  {% include "includes/breadcrumb.html" with parent_label=product.category.name|tr:current_lang parent_url=cat_url current_label=product.name|tr:current_lang %}
+{% endblock %}
+{% block content %}
+<section class="hero-bctn" style="padding:36px 0 44px;">
+  <div class="hero-wireframe-bg" data-parallax="0.14" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path data-scroll-draw d="M0 240 L340 160 L720 220 L1100 100 L1440 170" stroke="var(--bl-gold-1)" stroke-width="1.4" stroke-opacity="0.45"/>
+    </svg>
+  </div>
+  <div class="container">
+    <span class="card-cat-pill">{{ product.category.name|tr:current_lang }}</span>
+    <h1 class="hero-display" data-letter-reveal style="font-size:clamp(26px,3.2vw,40px);margin-top:10px;">{{ product.name|tr:current_lang }}</h1>
+    <p class="hero-sub" style="margin-bottom:18px;">{{ product.summary|tr:current_lang }}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-gold-gradient" href="{% url 'orders:portal_home' %}">{{ t.prod_buy_consult }}</a>
+      {% if product.rules_file %}
+        <a class="btn btn-primary" href="{{ product.rules_file.url }}" target="_blank">{{ t.prod_download_rules }}</a>
+      {% endif %}
+      {% if product.brochure_file %}
+        <a class="btn btn-outline-glass" href="{{ product.brochure_file.url }}" target="_blank">{{ t.prod_download_brochure }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<nav id="bl-floating-nav" class="bl-floating-nav" aria-label="{{ t.products }}">
+  <a class="fnav-pill active" href="#section-1" data-spy-link>{{ t.prod_nav_intro }}</a>
+  <a class="fnav-pill" href="#section-2" data-spy-link>{{ t.prod_nav_benefits }}</a>
+  {% if product.reference_fee_note %}<a class="fnav-pill" href="#section-3" data-spy-link>{{ t.prod_nav_fees }}</a>{% endif %}
+  {% if faqs %}<a class="fnav-pill" href="#section-4" data-spy-link>{{ t.prod_nav_faq }}</a>{% endif %}
+  {% if related_products %}<a class="fnav-pill" href="#section-related" data-spy-link>{{ t.prod_nav_other }}</a>{% endif %}
+</nav>
+
+<section class="section">
+  <div class="container">
+    <div id="section-1">
+      {% if product.insured_object %}
+        <div class="card card-luxury js-reveal">
+          <div>
+            <div class="card-top-row"><span class="card-cat-pill">{{ t.prod_info_pill }}</span><span class="item-cta">01</span></div>
+            <h3>{{ t.prod_insured_obj }}</h3>
+            <p style="white-space:pre-line;margin-bottom:0;">{{ product.insured_object|tr:current_lang }}</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div id="section-2" style="margin-top:34px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;" class="js-reveal">
+        <span class="item-cta">02</span>
+        <h2 style="margin:0;color:var(--bl-primary);font-weight:300;">{{ t.prod_benefits_h }}</h2>
+      </div>
+      {% if benefit_tabs %}
+        <div data-tab-group>
+          <div class="tab-bar" style="justify-content:flex-start;">
+            {% for tab in benefit_tabs %}
+              <button class="tab-btn {% if forloop.first %}active{% endif %}" type="button" data-tab-target="btab-{{ tab.pk }}">{{ tab.title|tr:current_lang }}</button>
+            {% endfor %}
+          </div>
+          {% for tab in benefit_tabs %}
+            <div id="btab-{{ tab.pk }}" class="tab-panel card card-luxury {% if forloop.first %}active{% endif %}">
+              <p style="white-space:pre-line;margin:0;">{{ tab.content|tr:current_lang }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        {% if product.coverage_scope %}
+          <div class="card card-luxury js-reveal"><h3>{{ t.prod_scope }}</h3><p style="white-space:pre-line;margin-bottom:0;">{{ product.coverage_scope|tr:current_lang }}</p></div>
+        {% endif %}
+        {% if product.exclusions %}
+          <div class="card card-luxury js-reveal"><h3>{{ t.prod_exclusions }}</h3><p style="white-space:pre-line;margin-bottom:0;">{{ product.exclusions|tr:current_lang }}</p></div>
+        {% endif %}
+      </div>
+      {% if product.claim_guide %}
+        <div class="card card-luxury js-reveal" style="margin-top:18px;">
+          <h3>{{ t.prod_claim_h }}</h3>
+          <p style="white-space:pre-line;margin-bottom:0;">{{ product.claim_guide|tr:current_lang }}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if product.reference_fee_note %}
+      <div id="section-3" style="margin-top:34px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;" class="js-reveal">
+          <span class="item-cta">03</span>
+          <h2 style="margin:0;color:var(--bl-primary);font-weight:300;">{{ t.prod_fees_h }}</h2>
+        </div>
+        <div class="card card-luxury js-reveal"><p style="white-space:pre-line;margin:0;">{{ product.reference_fee_note|tr:current_lang }}</p></div>
+      </div>
+    {% endif %}
+
+    {% if faqs %}
+      <div id="section-4" style="margin-top:34px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;" class="js-reveal">
+          <span class="item-cta">04</span>
+          <h2 style="margin:0;color:var(--bl-primary);font-weight:300;">{{ t.prod_faq_h }}</h2>
+        </div>
+        {% for faq in faqs %}
+          <div class="accordion-item js-reveal">
+            <button class="accordion-trigger" type="button">{{ faq.question|tr:current_lang }} <span>+</span></button>
+            <div class="accordion-body"><p>{{ faq.answer|tr:current_lang }}</p></div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if related_products %}
+      <div id="section-related" style="margin-top:38px;">
+        <h2 style="color:var(--bl-primary);font-weight:300;">{{ t.prod_other_h }}</h2>
+        <div class="grid grid-4">
+          {% for item in related_products %}
+            <div class="card card-luxury js-reveal">
+              <h3>{{ item.name|tr:current_lang }}</h3>
+              <a class="btn btn-outline-pill" href="{{ item.get_absolute_url }}">{{ t.view_more }} →</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

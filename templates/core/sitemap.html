@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t.sitemap }} — Bao Long Insurance{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.sitemap_breadcrumb %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>{{ t.sitemap_title }}</h1>
+    <div class="grid grid-3" style="margin-top:20px;">
+      <div class="card">
+        <h3>{{ t.sitemap_general }}</h3>
+        <ul>
+          <li><a href="{% url 'core:home' %}">{{ t.home }}</a></li>
+          <li><a href="{% url 'cms:about' %}">{{ t.about }}</a></li>
+          <li><a href="{% url 'investors:list' %}">{{ t.investors }}</a></li>
+          <li><a href="{% url 'cms:news_list' %}">{{ t.news }}</a></li>
+          <li><a href="{% url 'cms:policy' %}">{{ t.sitemap_privacy }}</a></li>
+          <li><a href="{% url 'cms:contact' %}">{{ t.contact }}</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>{{ t.sitemap_products_online }}</h3>
+        <ul>
+          <li><a href="{% url 'products:personal_list' %}">{{ t.products_pers }}</a></li>
+          <li><a href="{% url 'products:enterprise_list' %}">{{ t.products_corp }}</a></li>
+          <li><a href="{% url 'products:online_list' %}">{{ t.products_online }}</a></li>
+          <li><a href="{% url 'products:disclosure_list' %}">{{ t.products_new }}</a></li>
+          <li><a href="{% url 'orders:portal_home' %}">{{ t.sitemap_bta_portal }}</a></li>
+          <li><a href="{% url 'orders:register' %}">{{ t.sitemap_bta_register }}</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>{{ t.sitemap_services }}</h3>
+        <ul>
+          <li><a href="{% url 'claims:overview' %}">{{ t.claims }}</a></li>
+          <li><a href="{% url 'lookup:certificate' %}">{{ t.lookup_info }}</a></li>
+          <li><a href="{% url 'lookup:payment' %}">{{ t.lookup_payment }}</a></li>
+          <li><a href="{% url 'lookup:claim_status' %}">{{ t.lookup_claim }}</a></li>
+          <li><a href="{% url 'network:list' %}">{{ t.sitemap_network }}</a></li>
+          <li><a href="{% url 'recruitment:job_list' %}">{{ t.recruitment }}</a></li>
+          <li><a href="{% url 'recruitment:agent_page' %}">{{ t.sitemap_agent_reg }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

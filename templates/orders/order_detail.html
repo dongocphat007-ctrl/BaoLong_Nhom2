@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ t.bta_order_title }} {{ order.order_code }} — {{ t.bta_online_bc }}{% endblock %}
+{% block breadcrumb %}
+  {% url 'orders:portal_home' as bta_url %}
+  {% include "includes/breadcrumb.html" with parent_label=t.bta_online_bc parent_url=bta_url current_label=order.order_code %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card">
+      <h1>{{ t.bta_order_confirm }} {{ order.order_code }}</h1>
+      <p><strong>{{ t.lookup_status }}</strong> {{ order.get_payment_status_display|tr:current_lang }}</p>
+      <p><strong>{{ t.bta_buyer }}</strong> {{ order.buyer_name|tr:current_lang }} ({{ order.buyer_phone }} — {{ order.buyer_email }})</p>
+      <p><strong>{{ t.bta_insured }}</strong> {{ order.insured_name|tr:current_lang }} ({% if current_lang == 'en' %}National ID{% else %}CMND/CCCD{% endif %}: {{ order.insured_id_number }})</p>
+      <p><strong>{{ t.bta_plan_label }}</strong> {{ order.plan.name|tr:current_lang }} — {{ t.bta_cycle_label }} {{ order.get_billing_cycle_display|tr:current_lang }}</p>
+      <p style="font-size:18px;color:var(--bl-blue);"><strong>{{ t.bta_total_fee }} {{ order.calculated_fee|intcomma:False }} {{ t.currency }}</strong></p>
+
+      {% if order.payment_status != "paid" %}
+        <form action="{% url 'orders:confirm_payment' order.order_code %}" method="post" style="margin-top:16px;">
+          {% csrf_token %}
+          <button class="btn btn-gold" type="submit">{{ t.bta_mock_pay }}</button>
+        </form>
+      {% else %}
+        <div class="alert alert-success" style="margin-top:16px;">
+          {{ t.bta_paid_msg1 }}
+          <a href="{% url 'lookup:certificate' %}?cert_type=person&cert_number={{ order.order_code }}">{{ t.bta_paid_link1 }}</a>
+          {{ t.bta_paid_msg2 }}
+          <a href="{% url 'lookup:payment' %}?contract_number={{ order.order_code }}&lookup_code={{ order.insured_id_number }}">{{ t.bta_paid_link2 }}</a>.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

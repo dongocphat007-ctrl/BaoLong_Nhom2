@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|tr:current_lang }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% url 'cms:news_list' as news_url %}
+  {% include "includes/breadcrumb.html" with parent_label=article.category.name parent_url=article.category.get_absolute_url current_label=article.title %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <small style="color:var(--bl-gold);font-weight:700;">{{ article.category.name|tr:current_lang }} • {{ article.published_at|date:"d/m/Y" }}</small>
+    <h1 style="margin-top:6px;">{{ article.title|tr:current_lang }}</h1>
+    <p style="font-weight:600;color:var(--bl-muted);">{{ article.summary|tr:current_lang }}</p>
+    <div style="white-space:pre-line;margin:20px 0;">{{ article.content|tr:current_lang }}</div>
+
+    {% if article.external_cta_url %}
+      <p><a class="btn btn-gold" href="{{ article.external_cta_url }}" target="_blank" rel="noopener">{% if current_lang == 'en' %}BUY NOW{% else %}MUA NGAY{% endif %}</a></p>
+    {% endif %}
+
+    <div style="border-top:1px solid var(--bl-border);padding-top:16px;margin-top:24px;">
+      <strong>{{ t.share_article }}</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener">Facebook</a>
+    </div>
+
+    {% if related_articles %}
+      <div style="margin-top:32px;">
+        <h2>{{ t.related_news }}</h2>
+        <ul>
+          {% for rel in related_articles %}
+            <li style="margin-bottom:8px;">
+              <a href="{{ rel.get_absolute_url }}">{{ rel.title|tr:current_lang }}</a>
+              <small style="color:var(--bl-muted);">({{ rel.published_at|date:"d/m/Y" }})</small>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

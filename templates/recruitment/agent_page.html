@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ t.agent_page_title }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.agent %}
+{% endblock %}
+{% block content %}
+<nav id="bl-floating-nav" class="bl-floating-nav" aria-label="{{ t.agent }}">
+  <a class="fnav-pill active" href="#section-1" data-spy-link>{{ t.agent_tab1 }}</a>
+  <a class="fnav-pill" href="#section-2" data-spy-link>{{ t.agent_tab2 }}</a>
+  <a class="fnav-pill" href="#section-3" data-spy-link>{{ t.agent_tab3 }}</a>
+  <a class="fnav-pill" href="#section-4" data-spy-link>{{ t.agent_tab4 }}</a>
+  <a class="fnav-pill" href="#section-5" data-spy-link>{{ t.agent_tab5 }}</a>
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h1>{{ t.agent_h1 }}</h1>
+
+    <div class="grid grid-3" style="margin-top:16px;">
+      <div id="section-1" class="card">
+        <h3>{{ t.agent_tab1 }}</h3>
+        <p>{{ t.agent_s1_p }}</p>
+      </div>
+      <div id="section-2" class="card">
+        <h3>{{ t.agent_tab2 }}</h3>
+        <p>{{ t.agent_s2_p }}</p>
+      </div>
+      <div id="section-3" class="card">
+        <h3>{{ t.agent_s3_h }}</h3>
+        <p>{{ t.agent_s3_p }}</p>
+      </div>
+    </div>
+
+    <div id="section-4" style="margin-top:28px;">
+      <h2>{{ t.prod_faq_h }}</h2>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">{{ t.agent_q1 }} <span>+</span></button>
+        <div class="accordion-body"><p>{{ t.agent_a1 }}</p></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">{{ t.agent_q2 }} <span>+</span></button>
+        <div class="accordion-body"><p>{{ t.agent_a2 }}</p></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">{{ t.agent_q3 }} <span>+</span></button>
+        <div class="accordion-body"><p>{{ t.agent_a3 }}</p></div>
+      </div>
+    </div>
+
+    <div id="section-5" class="form-card" style="margin-top:32px;max-width:840px;">
+      <h2>{{ t.agent_form_h2 }}</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="grid grid-3">
+          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">{{ form.province.label_tag }}{{ form.province }}{{ form.province.errors }}</div>
+          <div class="form-group">{{ form.ward.label_tag }}{{ form.ward }}{{ form.ward.errors }}</div>
+          <div class="form-group">{{ form.id_number.label_tag }}{{ form.id_number }}{{ form.id_number.errors }}</div>
+          <div class="form-group">{{ form.issue_date.label_tag }}{{ form.issue_date }}{{ form.issue_date.errors }}</div>
+          <div class="form-group">{{ form.issue_place.label_tag }}{{ form.issue_place }}{{ form.issue_place.errors }}</div>
+          <div class="form-group">{{ form.gender.label_tag }}<div class="bl-radio-row">{{ form.gender }}</div>{{ form.gender.errors }}</div>
+        </div>
+        <div class="form-group">{{ form.purpose.label_tag }}{{ form.purpose }}{{ form.purpose.errors }}</div>
+        <button class="btn btn-primary" type="submit">{{ t.agent_submit }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

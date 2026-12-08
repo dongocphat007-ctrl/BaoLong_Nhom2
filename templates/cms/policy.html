@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t.policy }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.policy %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <h1>{{ t.policy_title }}</h1>
+    {% for p in policies %}
+      <div class="card" style="margin-top:16px;">
+        <h3>{{ p.title|tr:current_lang }}</h3>
+        <p style="color:var(--bl-muted);">{{ p.summary|tr:current_lang }}</p>
+        <p style="white-space:pre-line;">{{ p.content|tr:current_lang }}</p>
+        {% if p.pdf_file %}
+          <div><a class="btn btn-primary" href="{{ p.pdf_file.url }}" target="_blank">{{ t.policy_download }}</a></div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

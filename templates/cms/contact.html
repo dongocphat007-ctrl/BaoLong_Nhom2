@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ t.contact }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% include "includes/breadcrumb.html" with current_label=t.contact %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>{{ t.contact_title }}</h1>
+    <div class="grid grid-2" style="margin-top:20px;">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>{{ site_setting.company_name|tr:current_lang }}</h3>
+          <p><strong>{{ t.head_office_label }}</strong> {{ site_setting.address|tr:current_lang }}</p>
+          <p><strong>{{ t.phone_label }}</strong> <a href="tel:{{ site_setting.phone|cut:' ' }}">{{ site_setting.phone }}</a></p>
+          <p><strong>Hotline 24/7:</strong> <a href="tel:{{ site_setting.hotline|cut:' ' }}">{{ site_setting.hotline }}</a></p>
+          <p><strong>Email:</strong> <a href="mailto:{{ site_setting.email }}">{{ site_setting.email }}</a></p>
+        </div>
+
+        <div class="card">
+          <h3>{{ t.contact_proc_title }}</h3>
+          <ul>
+            {% for doc in documents %}
+              <li style="margin-bottom:8px;">
+                <strong>{{ doc.title|tr:current_lang }}</strong>
+                {% if doc.description %}<br><small style="color:var(--bl-muted);">{{ doc.description|tr:current_lang }}</small>{% endif %}
+                {% if doc.pdf_file %}<br><a href="{{ doc.pdf_file.url }}" target="_blank">{{ t.contact_download_pdf }}</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>{{ t.contact_form_title }}</h2>
+        <form method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+          <div class="form-group">{{ form.content.label_tag }}{{ form.content }}{{ form.content.errors }}</div>
+          <button class="btn btn-primary" type="submit">{{ t.submit_contact }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

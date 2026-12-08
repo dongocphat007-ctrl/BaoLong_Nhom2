@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t.bta_login_h1 }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
+{% block breadcrumb %}
+  {% url 'orders:portal_home' as bta_url %}
+  {% include "includes/breadcrumb.html" with parent_label=t.bta_portal parent_url=bta_url current_label=t.bta_login %}
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:460px;">
+    <div class="form-card">
+      <h1>{{ t.bta_login_h1 }}</h1>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-group">{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}</div>
+        <div class="form-group">{{ form.password.label_tag }}{{ form.password }}{{ form.password.errors }}</div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">{{ t.bta_login }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
