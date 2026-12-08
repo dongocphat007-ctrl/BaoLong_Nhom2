@@ -59,6 +59,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.site_context",
             ],
+            "builtins": ["core.templatetags.bl_i18n"],
         },
     },
 ]
@@ -94,6 +95,26 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 LOGIN_URL = "/bao-tam-an/dang-nhap/"
 LOGIN_REDIRECT_URL = "/bao-tam-an/"
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+EMAIL_BACKEND = os.environ.get(
+    "DJANGO_EMAIL_BACKEND",
+    "django.core.mail.backends.console.EmailBackend",
+)
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DJANGO_DEFAULT_FROM_EMAIL",
+    "no-reply@baohiembaolong.vn",
+)
+CLAIMS_NOTIFICATION_EMAIL = os.environ.get(
+    "CLAIMS_NOTIFICATION_EMAIL",
+    "cskh@baohiembaolong.vn",
+)
+
+# Optional external anti-bot verification keys (Cloudflare Turnstile / Google reCAPTCHA v3)
+TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "")
+TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY", "")
+RECAPTCHA_V3_SITE_KEY = os.environ.get("RECAPTCHA_V3_SITE_KEY", "")
+RECAPTCHA_V3_SECRET_KEY = os.environ.get("RECAPTCHA_V3_SECRET_KEY", "")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

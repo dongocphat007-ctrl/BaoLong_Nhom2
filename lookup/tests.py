@@ -43,3 +43,10 @@ class LookupTests(ViewRunnerMixin, TestCase):
             {"claim_code": "BT-20261202-0001", "phone": "0901234567"},
         )
         self.assertIn("Nguyễn Văn Mẫu", claim_ok.content.decode("utf-8"))
+
+        # Formatted or +84 phone variations also resolve cleanly
+        claim_intl = self.rf_get(
+            reverse("lookup:claim_status"),
+            {"claim_code": "BT-20261202-0001", "phone": "+84 901 234 567"},
+        )
+        self.assertIn("Nguyễn Văn Mẫu", claim_intl.content.decode("utf-8"))

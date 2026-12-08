@@ -3,6 +3,7 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from cms.forms import ContactForm
+from core.i18n import get_lang, localize_form, pick
 from cms.models import (
     Article,
     CompanyMilestone,
@@ -78,6 +79,7 @@ def news_detail(request, slug):
 
 def contact_page(request):
     """Render Contact info, workflow documents, and ContactForm."""
+    lang = get_lang(request)
     documents = ContactDocument.objects.all()
     if request.method == "POST":
         form = ContactForm(request.POST)
@@ -85,11 +87,16 @@ def contact_page(request):
             form.save()
             messages.success(
                 request,
-                "Cảm ơn bạn đã liên hệ! Bảo Long đã tiếp nhận thông tin của bạn.",
+                pick(
+                    lang,
+                    "Cảm ơn bạn đã liên hệ! Bảo Long đã tiếp nhận thông tin của bạn.",
+                    "Thank you for reaching out! Bao Long has received your inquiry.",
+                ),
             )
             return redirect("cms:contact")
+        localize_form(form, lang)
     else:
-        form = ContactForm()
+        form = localize_form(ContactForm(), lang)
 
     return render(
         request,

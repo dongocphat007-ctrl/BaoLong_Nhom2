@@ -2,6 +2,8 @@
 
 from django.shortcuts import render
 from claims.models import ClaimRequest
+from core.i18n import get_lang, pick
+from core.validators import normalize_vietnam_phone
 from lookup.models import PaymentRecord, PolicyCertificate
 
 
@@ -20,12 +22,13 @@ def certificate_lookup(request):
     id_number = request.GET.get("id_number", "").strip()
 
     submitted = "submit" in request.GET or "cert_number" in request.GET
+    lang = get_lang(request)
     error = ""
     result = None
 
     if submitted:
         if not cert_number:
-            error = "Vui lòng nhập Số GCNBH bắt buộc (*)."
+            error = pick(lang, "Vui lòng nhập Số GCNBH bắt buộc (*).", "Please enter the required Certificate Number (*).")
         else:
             qs = PolicyCertificate.objects.filter(
                 cert_number__iexact=cert_number, cert_type=cert_type
@@ -46,7 +49,7 @@ def certificate_lookup(request):
                     qs = qs.filter(id_number__iexact=id_number)
             result = qs.first()
             if not result:
-                error = "Không tìm thấy giấy chứng nhận bảo hiểm phù hợp."
+                error = pick(lang, "Không tìm thấy giấy chứng nhận bảo hiểm phù hợp.", "No matching insurance certificate was found.")
 
     return render(
         request,
@@ -72,19 +75,20 @@ def payment_lookup(request):
     contract_number = request.GET.get("contract_number", "").strip()
     lookup_code = request.GET.get("lookup_code", "").strip()
     submitted = "contract_number" in request.GET or "lookup_code" in request.GET
+    lang = get_lang(request)
     error = ""
     result = None
 
     if submitted:
         if not contract_number or not lookup_code:
-            error = "Vui lòng nhập đầy đủ Số hợp đồng (*) và Mã số tra cứu (*)."
+            error = pick(lang, "Vui lòng nhập đầy đủ Số hợp đồng (*) và Mã số tra cứu (*).", "Please enter both Policy / Contract No. (*) and Lookup Code (*).")
         else:
             result = PaymentRecord.objects.filter(
                 contract_number__iexact=contract_number,
                 lookup_code__iexact=lookup_code,
             ).first()
             if not result:
-                error = "Không tìm thấy thông tin thanh toán hợp đồng phù hợp."
+                error = pick(lang, "Không tìm thấy thông tin thanh toán hợp đồng phù hợp.", "No matching policy payment record was found.")
 
     return render(
         request,
@@ -99,23 +103,42 @@ def payment_lookup(request):
     )
 
 
+def _phone_variants(raw_phone):
+    """Return equivalent domestic/international phone forms for reliable claim lookup."""
+    norm = normalize_vietnam_phone(raw_phone)
+    variants = {norm}
+    if norm.startswith("+84"):
+        variants.add("0" + norm[3:])
+        variants.add(norm[1:])
+    elif norm.startswith("84") and len(norm) >= 10:
+        variants.add("0" + norm[2:])
+        variants.add("+" + norm)
+    elif norm.startswith("0"):
+        variants.add("+84" + norm[1:])
+        variants.add("84" + norm[1:])
+    return {v for v in variants if v}
+
+
 def claim_status_lookup(request):
     """Look up online claim progress by claim_code and phone number."""
     claim_code = request.GET.get("claim_code", "").strip()
     phone = request.GET.get("phone", "").strip()
     submitted = "claim_code" in request.GET or "phone" in request.GET
+    lang = get_lang(request)
     error = ""
     result = None
 
     if submitted:
         if not claim_code or not phone:
-            error = "Vui lòng nhập Mã hồ sơ bồi thường (*) và Số điện thoại (*)."
+            error = pick(lang, "Vui lòng nhập Mã hồ sơ bồi thường (*) và Số điện thoại (*).", "Please enter both Claim Reference Code (*) and Phone Number (*).")
         else:
-            result = ClaimRequest.objects.filter(
-                claim_code__iexact=claim_code, phone__iexact=phone
-            ).first()
+            candidate = ClaimRequest.objects.filter(claim_code__iexact=claim_code).first()
+            if candidate and (
+                normalize_vietnam_phone(candidate.phone) in _phone_variants(phone)
+            ):
+                result = candidate
             if not result:
-                error = "Không tìm thấy hồ sơ bồi thường phù hợp."
+                error = pick(lang, "Không tìm thấy hồ sơ bồi thường phù hợp.", "No matching claim record was found.")
 
     return render(
         request,

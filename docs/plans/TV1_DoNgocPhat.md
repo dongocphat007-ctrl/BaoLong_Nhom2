@@ -37,7 +37,7 @@
 | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
 | :---: | :--- | :--- | :--- |
 | `CN-06` | Footer 4 cột liên kết (Giới thiệu, Sản phẩm, Nhà đầu tư, Bồi thường) | Đếm đủ 4 cột đường dẫn ở chân trang; kiểm tra liên kết cột Nhà đầu tư có trỏ đúng #section-1..#section-5 hay bị đảo vị trí | https://baolonginsurance.com.vn/ |
-| `CN-07` | Thông tin pháp lý & Mạng xã hội dưới Footer | Địa chỉ 185 Điện Biên Phủ, ĐT +84 028 3823 9219, Hotline 1900 545517, Email, Giấy phép 71GP/KDBH, link Facebook & YouTube | https://baolonginsurance.com.vn/ |
+| `CN-07` | Thông tin pháp lý & Mạng xã hội dưới Footer | Địa chỉ 185 Điện Biên Phủ (`TP. Hồ Chí Minh`), ĐT `+84 028 3823 9219` (đối chiếu chuẩn quốc tế `+84 28 3823 9219`), Hotline `1900 545517` (`tel:`), Email (`mailto:`), Giấy phép `71GP/KDBH`, Copyright (`2022` vs `2026`), không ký tự `/` thừa, link Facebook & YouTube | https://baolonginsurance.com.vn/ |
 | `CN-08` | 4 nút nổi góc dưới phải & Trang Sitemap | 4 nút nổi: Lên đầu trang (^), Điện thoại (tel:), Messenger, Zalo OA; cùng trang Sitemap (/sitemap.aspx) liệt kê cây đường dẫn | https://baolonginsurance.com.vn/sitemap.aspx |
 
 ### Phần 2: Tìm kiếm Toàn cục & Trang chủ *(Gồm: 2 Chức năng lớn · 8 Chức năng nhỏ hơn)*

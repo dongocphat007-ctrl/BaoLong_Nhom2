@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ page_title }} — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ page_title }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
   {% include "includes/breadcrumb.html" with current_label=page_title %}
 {% endblock %}
@@ -10,12 +10,12 @@
     <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px;">
       {% for doc in page_obj %}
         <div class="card">
-          <small style="color:var(--bl-gold);font-weight:700;">Ngày công bố: {{ doc.published_date|date:"d/m/Y" }}</small>
-          <h3 style="margin:6px 0;">{{ doc.title }}</h3>
-          <p style="color:var(--bl-muted);">{{ doc.summary }}</p>
-          {% if doc.content %}<p style="white-space:pre-line;font-size:14px;">{{ doc.content }}</p>{% endif %}
+          <small style="color:var(--bl-gold);font-weight:700;">{{ t.disclosure_pub_date }} {{ doc.published_date|date:"d/m/Y" }}</small>
+          <h3 style="margin:6px 0;">{{ doc.title|tr:current_lang }}</h3>
+          <p style="color:var(--bl-muted);">{{ doc.summary|tr:current_lang }}</p>
+          {% if doc.content %}<p style="white-space:pre-line;font-size:14px;">{{ doc.content|tr:current_lang }}</p>{% endif %}
           {% if doc.document_file %}
-            <div><a class="btn btn-outline" href="{{ doc.document_file.url }}" target="_blank">Tải tài liệu đính kèm</a></div>
+            <div><a class="btn btn-outline" href="{{ doc.document_file.url }}" target="_blank">{{ t.disclosure_download }}</a></div>
           {% endif %}
         </div>
       {% endfor %}

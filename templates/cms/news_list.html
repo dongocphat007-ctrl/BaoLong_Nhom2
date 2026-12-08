@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Tin tức - Sự kiện — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.news }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
   {% if active_category %}
     {% url 'cms:news_list' as news_url %}
-    {% include "includes/breadcrumb.html" with parent_label="Tin tức - Sự kiện" parent_url=news_url current_label=active_category.name %}
+    {% include "includes/breadcrumb.html" with parent_label=t.news parent_url=news_url current_label=active_category.name %}
   {% else %}
-    {% include "includes/breadcrumb.html" with current_label="Tin tức - Sự kiện" %}
+    {% include "includes/breadcrumb.html" with current_label=t.news %}
   {% endif %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container">
-    <h1>Tin tức - Sự kiện</h1>
+    <h1>{{ t.news }}</h1>
     <div class="tab-bar" style="justify-content:flex-start;margin-top:16px;">
-      <a class="tab-btn {% if not active_category %}active{% endif %}" href="{% url 'cms:news_list' %}">Tất cả</a>
+      <a class="tab-btn {% if not active_category %}active{% endif %}" href="{% url 'cms:news_list' %}">{{ t.all }}</a>
       {% for cat in categories %}
-        <a class="tab-btn {% if active_category.pk == cat.pk %}active{% endif %}" href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+        <a class="tab-btn {% if active_category.pk == cat.pk %}active{% endif %}" href="{{ cat.get_absolute_url }}">{{ cat.name|tr:current_lang }}</a>
       {% endfor %}
     </div>
 
@@ -23,11 +23,11 @@
       {% for item in page_obj %}
         <div class="card">
           <div>
-            <small style="color:var(--bl-gold);font-weight:700;">{{ item.category.name }} • {{ item.published_at|date:"d/m/Y" }}</small>
-            <h3 style="margin:6px 0;">{{ item.title }}</h3>
-            <p style="color:var(--bl-muted);font-size:14px;">{{ item.summary|truncatewords:25 }}</p>
+            <small style="color:var(--bl-gold);font-weight:700;">{{ item.category.name|tr:current_lang }} • {{ item.published_at|date:"d/m/Y" }}</small>
+            <h3 style="margin:6px 0;">{{ item.title|tr:current_lang }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ item.summary|tr:current_lang|truncatewords:25 }}</p>
           </div>
-          <a class="btn btn-outline" href="{{ item.get_absolute_url }}">Xem chi tiết</a>
+          <a class="btn btn-outline" href="{{ item.get_absolute_url }}">{{ t.view_detail }}</a>
         </div>
       {% endfor %}
     </div>

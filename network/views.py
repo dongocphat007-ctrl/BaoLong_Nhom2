@@ -2,12 +2,13 @@
 
 from django.http import JsonResponse
 from django.shortcuts import render
+from core.i18n import get_lang, translate_text
 from network.models import Branch, Province, Ward
 
 
 def network_list(request):
-    """Display filterable branch network and map links."""
-    provinces = Province.objects.all()
+    """Display filterable 25-province branch network and embedded Google Map."""
+    provinces = Province.objects.filter(branches__isnull=False).distinct()
     province_id = request.GET.get("province", "").strip()
     ward_id = request.GET.get("ward", "").strip()
 
@@ -20,6 +21,12 @@ def network_list(request):
         if ward_id.isdigit():
             branches = branches.filter(ward_id=int(ward_id))
 
+    map_branch = (
+        branches.first()
+        or Branch.objects.filter(is_headquarters=True).first()
+        or Branch.objects.first()
+    )
+
     return render(
         request,
         "network/network_list.html",
@@ -27,6 +34,8 @@ def network_list(request):
             "provinces": provinces,
             "wards": wards,
             "branches": branches,
+            "map_branch": map_branch,
+            "total_branches_count": Branch.objects.count(),
             "selected_province": province_id,
             "selected_ward": ward_id,
         },
@@ -38,8 +47,10 @@ def wards_api(request):
     province_id = request.GET.get("province", "").strip()
     if not province_id.isdigit():
         return JsonResponse({"wards": []})
-    wards = list(
-        Ward.objects.filter(province_id=int(province_id)).values("id", "name")
-    )
+    lang = get_lang(request)
+    wards = [
+        {"id": w["id"], "name": translate_text(w["name"], lang)}
+        for w in Ward.objects.filter(province_id=int(province_id)).values("id", "name")
+    ]
     return JsonResponse({"wards": wards})
 

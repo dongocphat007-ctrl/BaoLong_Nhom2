@@ -1,71 +1,72 @@
 {% extends "base.html" %}
-{% block title %}{{ guide.title }} — Bồi thường{% endblock %}
+{% block title %}{{ guide.title|tr:current_lang }} — {{ t.claims }}{% endblock %}
 {% block breadcrumb %}
   {% url 'claims:overview' as claim_url %}
-  {% include "includes/breadcrumb.html" with parent_label="Bồi thường" parent_url=claim_url current_label=guide.title %}
+  {% include "includes/breadcrumb.html" with parent_label=t.claims parent_url=claim_url current_label=guide.title|tr:current_lang %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container">
     <div class="tab-bar" style="justify-content:flex-start;">
       {% for g in guides %}
-        <a class="tab-btn {% if g.pk == guide.pk %}active{% endif %}" href="{{ g.get_absolute_url }}">{{ g.title }}</a>
+        <a class="tab-btn {% if g.pk == guide.pk %}active{% endif %}" href="{{ g.get_absolute_url }}">{{ g.title|tr:current_lang }}</a>
       {% endfor %}
     </div>
 
-    <h1>{{ guide.title }}</h1>
-    <p style="color:var(--bl-muted);">{{ guide.summary }}</p>
+    <h1>{{ guide.title|tr:current_lang }}</h1>
+    <p style="color:var(--bl-muted);margin-bottom:6px;">{{ guide.summary|tr:current_lang }}</p>
+    <p style="color:var(--bl-muted);font-size:13.5px;">
+      <strong>{{ t.claim_effective_label }}:</strong> {{ guide.effective_date|date:"d/m/Y" }} |
+      {{ t.claim_hotline_note }} <strong><a href="tel:{{ site_setting.hotline|cut:' ' }}">{{ site_setting.hotline }}</a></strong> |
+      Email: <a href="mailto:{{ site_setting.email }}">{{ site_setting.email }}</a>
+    </p>
 
     <div class="grid grid-2" style="margin-top:20px;">
       <div class="card">
-        <h3>Quy trình giải quyết quyền lợi</h3>
-        <p style="white-space:pre-line;">{{ guide.steps_content }}</p>
-        {% if guide.process_pdf %}
-          <a class="btn btn-outline" href="{{ guide.process_pdf.url }}" target="_blank">Tải PDF Quy trình bồi thường</a>
-        {% endif %}
+        <div>
+          <h3>{{ t.claim_steps_h }}</h3>
+          <p style="white-space:pre-line;">{{ guide.steps_content|tr:current_lang }}</p>
+        </div>
+        <a
+          class="btn btn-outline"
+          href="{% if guide.process_pdf %}{{ guide.process_pdf.url }}{% else %}{% url 'claims:download_process_pdf' guide.slug %}{% endif %}"
+          target="_blank"
+          rel="noopener"
+        >{{ t.claim_pdf_process }}</a>
       </div>
       <div class="card">
-        <h3>Danh mục hồ sơ yêu cầu</h3>
-        <p style="white-space:pre-line;">{{ guide.documents_required }}</p>
-        {% if guide.checklist_pdf %}
-          <a class="btn btn-outline" href="{{ guide.checklist_pdf.url }}" target="_blank">Tải PDF Danh mục HSBT</a>
-        {% endif %}
+        <div>
+          <h3>{{ t.claim_docs_h }}</h3>
+          <p style="white-space:pre-line;">{{ guide.documents_required|tr:current_lang }}</p>
+        </div>
+        <a
+          class="btn btn-outline"
+          href="{% if guide.checklist_pdf %}{{ guide.checklist_pdf.url }}{% else %}{% url 'claims:download_checklist_pdf' guide.slug %}{% endif %}"
+          target="_blank"
+          rel="noopener"
+        >{{ t.claim_pdf_docs }}</a>
       </div>
     </div>
 
     {% if form_files %}
       <div class="card" style="margin-top:20px;">
-        <h3>Biểu mẫu hồ sơ</h3>
-        <ul>
+        <h3>{{ t.claim_forms_h }}</h3>
+        <ul style="margin-bottom:0;">
           {% for f in form_files %}
-            <li>
-              <strong>{{ f.form_code }}</strong> — {{ f.title }}
-              {% if f.doc_file %}
-                (<a href="{{ f.doc_file.url }}" target="_blank">Tải biểu mẫu</a>)
-              {% endif %}
+            <li style="margin-bottom:8px;">
+              <strong>{{ f.form_code|tr:current_lang }}</strong> — {{ f.title|tr:current_lang }}
+              (<a
+                href="{% if f.doc_file %}{{ f.doc_file.url }}{% else %}{% url 'claims:download_form' f.pk %}{% endif %}"
+                target="_blank"
+                rel="noopener"
+              >{{ t.claim_download_form }}</a>)
             </li>
           {% endfor %}
         </ul>
       </div>
     {% endif %}
 
-    <div class="form-card" style="margin-top:28px;max-width:780px;">
-      <h2>Gửi yêu cầu giải quyết bồi thường</h2>
-      <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <div class="grid grid-2">
-          <div class="form-group">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
-          <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
-          <div class="form-group">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
-          <div class="form-group">{{ form.policy_number.label_tag }}{{ form.policy_number }}{{ form.policy_number.errors }}</div>
-        </div>
-        <div class="form-group">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
-        <div class="form-group">{{ form.content.label_tag }}{{ form.content }}{{ form.content.errors }}</div>
-        <div class="form-group">{{ form.attachment.label_tag }}{{ form.attachment }}{{ form.attachment.errors }}</div>
-        <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
-      </form>
-    </div>
+    {% include "claims/_claim_form.html" with submit_label=t.claim_submit_short %}
   </div>
 </section>
 {% endblock %}
-

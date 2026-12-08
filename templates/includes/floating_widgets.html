@@ -1,7 +1,6 @@
 <div class="floating-widgets">
-  <button class="float-btn float-top" type="button" title="Lên đầu trang">&#8593;</button>
-  <a class="float-btn float-phone" href="tel:1900545517" title="Hotline 1900 545517">&#9742;</a>
+  <button class="float-btn float-top" type="button" title="{{ t.scroll_top }}" aria-label="{{ t.scroll_top }}">&#8593;</button>
+  <a class="float-btn float-phone" href="tel:1900545517" title="Hotline 1900 545517" aria-label="Hotline 1900 545517">&#9742;</a>
   <a class="float-btn float-msg" href="{{ site_setting.messenger_url }}" target="_blank" rel="noopener" title="Messenger">M</a>
   <a class="float-btn float-zalo" href="https://zalo.me/{{ site_setting.zalo_oaid }}" target="_blank" rel="noopener" title="Zalo OA">Zalo</a>
 </div>
-

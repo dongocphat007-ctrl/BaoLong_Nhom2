@@ -1,43 +1,43 @@
 {% extends "base.html" %}
 {% load humanize %}
-{% block title %}Cổng tra cứu Thanh toán — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.lookup_pay_title }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
-  {% include "includes/breadcrumb.html" with current_label="Tra cứu thanh toán" %}
+  {% include "includes/breadcrumb.html" with current_label=t.lookup_payment %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container" style="max-width:760px;">
     <div class="tab-bar" style="justify-content:flex-start;">
-      <a class="tab-btn" href="{% url 'lookup:certificate' %}">Tra cứu GCNBH</a>
-      <a class="tab-btn active" href="{% url 'lookup:payment' %}">Tra cứu thanh toán</a>
-      <a class="tab-btn" href="{% url 'lookup:claim_status' %}">Tra cứu tiến độ bồi thường</a>
+      <a class="tab-btn" href="{% url 'lookup:certificate' %}">{{ t.lookup_info }}</a>
+      <a class="tab-btn active" href="{% url 'lookup:payment' %}">{{ t.lookup_payment }}</a>
+      <a class="tab-btn" href="{% url 'lookup:claim_status' %}">{{ t.lookup_claim }}</a>
     </div>
 
     <div class="form-card">
-      <h1>Cổng Thanh toán Hợp đồng Bảo hiểm</h1>
+      <h1>{{ t.lookup_pay_title }}</h1>
       <form method="get" action="{% url 'lookup:payment' %}">
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="id_contract_number">Số hợp đồng *</label>
-            <input id="id_contract_number" type="text" name="contract_number" value="{{ contract_number }}" placeholder="Ví dụ: HD-2026-001">
+            <label for="id_contract_number">{{ t.lookup_contract_num }}</label>
+            <input id="id_contract_number" type="text" name="contract_number" value="{{ contract_number }}" placeholder="{{ t.lookup_contract_ph }}">
           </div>
           <div class="form-group">
-            <label for="id_lookup_code">Mã số tra cứu *</label>
-            <input id="id_lookup_code" type="text" name="lookup_code" value="{{ lookup_code }}" placeholder="Ví dụ: PAY-2026-001">
+            <label for="id_lookup_code">{{ t.lookup_code }}</label>
+            <input id="id_lookup_code" type="text" name="lookup_code" value="{{ lookup_code }}" placeholder="{{ t.lookup_code_ph }}">
           </div>
         </div>
-        <button class="btn btn-primary" type="submit">Tra cứu</button>
+        <button class="btn btn-primary" type="submit">{{ t.lookup_btn }}</button>
       </form>
 
-      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>{% endif %}
+      {% if error %}<div class="alert alert-error" style="margin-top:16px;">{{ error|tr:current_lang }}</div>{% endif %}
 
       {% if result %}
         <div class="alert alert-success" style="margin-top:16px;">
-          <h3>Kết quả tra cứu thanh toán</h3>
-          <p><strong>Số hợp đồng:</strong> {{ result.contract_number }} (Mã tra cứu: {{ result.lookup_code }})</p>
-          <p><strong>Khách hàng:</strong> {{ result.holder_name }}</p>
-          <p><strong>Số tiền:</strong> {{ result.amount|intcomma:False }} VNĐ | <strong>Ngày thanh toán:</strong> {{ result.paid_at|date:"d/m/Y H:i" }}</p>
-          <p><strong>Trạng thái:</strong> {{ result.status }}</p>
+          <h3>{{ t.lookup_pay_res }}</h3>
+          <p><strong>{% if current_lang == 'en' %}Policy Number{% else %}Số hợp đồng{% endif %}:</strong> {{ result.contract_number }} ({% if current_lang == 'en' %}Lookup Code{% else %}Mã tra cứu{% endif %}: {{ result.lookup_code }})</p>
+          <p><strong>{{ t.lookup_customer }}</strong> {{ result.holder_name|tr:current_lang }}</p>
+          <p><strong>{{ t.lookup_amount }}</strong> {{ result.amount|intcomma:False }} {{ t.currency }} | <strong>{{ t.lookup_paid_at }}</strong> {{ result.paid_at|date:"d/m/Y H:i" }}</p>
+          <p><strong>{{ t.lookup_status }}</strong> {{ result.status|tr:current_lang }}</p>
         </div>
       {% endif %}
     </div>

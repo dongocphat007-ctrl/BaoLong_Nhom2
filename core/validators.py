@@ -6,17 +6,22 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 
 
-PHONE_PATTERN = re.compile(r"^(0|\+?84)[0-9]{8,10}$")
+PHONE_PATTERN = re.compile(r"^(0|\+?84)[1-9][0-9]{7,9}$")
 CV_ALLOWED_EXTENSIONS = {".rar", ".zip", ".doc", ".docx", ".pdf"}
 MAX_CV_BYTES = 1024 * 1024  # < 1MB
 
 
+def normalize_vietnam_phone(value):
+    """Strip spaces, parentheses, dots, and hyphens from a phone input."""
+    return re.sub(r"[\s().-]", "", str(value or ""))
+
+
 def validate_vietnam_phone(value):
-    """Validate Vietnamese landline or mobile phone numbers."""
-    normalized = re.sub(r"[\s().-]", "", str(value or ""))
+    """Validate Vietnamese landline or mobile phone numbers in domestic or +84 E.164 format."""
+    normalized = normalize_vietnam_phone(value)
     if not PHONE_PATTERN.match(normalized):
         raise ValidationError(
-            "Số điện thoại không hợp lệ (ví dụ: 0901234567 hoặc +842838239219)."
+            "Số điện thoại không hợp lệ (ví dụ: 0901234567 hoặc +84 28 3823 9219)."
         )
 
 

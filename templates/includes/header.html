@@ -1,7 +1,21 @@
+{% if site_setting.enable_seasonal_banner and active_theme.banner_tagline %}
+  <div class="bl-season-ribbon">
+    <div class="container bl-season-ribbon-inner">
+      <span class="bl-ribbon-pill">{{ active_theme.badge_label|tr:current_lang }}</span>
+      <span class="bl-ribbon-text">{{ active_theme.banner_tagline|tr:current_lang }}</span>
+    </div>
+  </div>
+{% endif %}
+
 <header class="site-header">
   <div class="container top-bar">
     <a class="brand-logo" href="{% url 'core:home' %}">
-      <span class="brand-badge">BL</span>
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="26" height="26" fill="none">
+          <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">BL</text>
+        </svg>
+      </span>
       <span class="brand-text">
         BAO LONG
         <span>INSURANCE</span>
@@ -11,7 +25,7 @@
     <div class="top-actions">
       <form class="search-form" action="{% url 'core:search' %}" method="get">
         <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{{ t.search_placeholder }}">
-        <button type="submit" aria-label="Tìm kiếm">&#128269;</button>
+        <button type="submit" aria-label="{{ t.search_btn }}">&#128269;</button>
       </form>
 
       <a class="hotline-pill" href="tel:1900545517">&#9742; {{ site_setting.hotline }}</a>
@@ -19,7 +33,7 @@
       <form class="lang-form" action="{% url 'core:set_language' %}" method="post">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <select name="lang" onchange="this.form.submit()" aria-label="Ngôn ngữ">
+        <select name="lang" onchange="this.form.submit()" aria-label="Language">
           <option value="vi" {% if current_lang == 'vi' %}selected{% endif %}>VN</option>
           <option value="en" {% if current_lang == 'en' %}selected{% endif %}>EN</option>
         </select>
@@ -29,7 +43,7 @@
     </div>
   </div>
 
-  <nav class="main-nav" aria-label="Menu chính">
+  <nav class="main-nav" aria-label="Main navigation">
     <div class="container">
       <ul class="nav-list">
         <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">{{ t.home }}</a></li>
@@ -48,7 +62,7 @@
           <a class="nav-link" href="{% url 'claims:overview' %}">{{ t.claims }}</a>
           <ul class="submenu">
             {% for guide in nav_claim_guides %}
-              <li><a href="{{ guide.get_absolute_url }}">{{ guide.title }}</a></li>
+              <li><a href="{{ guide.get_absolute_url }}">{{ guide.title|tr:current_lang }}</a></li>
             {% endfor %}
           </ul>
         </li>
@@ -64,7 +78,7 @@
           <a class="nav-link" href="{% url 'cms:news_list' %}">{{ t.news }}</a>
           <ul class="submenu">
             {% for cat in nav_news_categories %}
-              <li><a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a></li>
+              <li><a href="{{ cat.get_absolute_url }}">{{ cat.name|tr:current_lang }}</a></li>
             {% endfor %}
           </ul>
         </li>
@@ -92,12 +106,12 @@
 <div id="mobileMenu" class="mobile-drawer">
   <div class="mobile-drawer-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong>BAO LONG INSURANCE</strong>
+      <strong style="color:var(--bl-primary);">BAO LONG INSURANCE</strong>
       <button id="mobileClose" type="button" class="btn btn-outline">✕</button>
     </div>
     <form style="margin-top:12px;display:flex;gap:6px;" action="{% url 'core:search' %}" method="get">
-      <input type="text" name="q" placeholder="{{ t.search_placeholder }}" style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:6px;">
-      <button class="btn btn-primary" type="submit">Tìm</button>
+      <input type="text" name="q" placeholder="{{ t.search_placeholder }}" style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:99px;">
+      <button class="btn btn-primary" type="submit">{{ t.search_short }}</button>
     </form>
     <ul>
       <li><a href="{% url 'core:home' %}">{{ t.home }}</a></li>
@@ -118,4 +132,3 @@
     </ul>
   </div>
 </div>
-

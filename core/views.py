@@ -7,6 +7,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from cms.models import Article
+from core.i18n import get_lang, pick, translate_text
 from core.models import Award, BannerSlide, QuickLink
 from core.validators import paginate_queryset
 from network.models import Branch
@@ -47,6 +48,7 @@ def home(request):
 def global_search(request):
     """Search across products, news articles, branches, and job postings."""
     start = time.perf_counter()
+    lang = get_lang(request)
     query = request.GET.get("q", "").strip()
     results = []
 
@@ -57,9 +59,9 @@ def global_search(request):
         ):
             results.append(
                 {
-                    "section": f"Sản phẩm > {product.category.name}",
-                    "title": product.name,
-                    "snippet": product.summary,
+                    "section": f"{pick(lang, 'Sản phẩm', 'Products')} > {translate_text(product.category.name, lang)}",
+                    "title": translate_text(product.name, lang),
+                    "snippet": translate_text(product.summary, lang),
                     "url": product.get_absolute_url(),
                 }
             )
@@ -69,9 +71,9 @@ def global_search(request):
         ):
             results.append(
                 {
-                    "section": f"Tin tức > {article.category.name}",
-                    "title": article.title,
-                    "snippet": article.summary,
+                    "section": f"{pick(lang, 'Tin tức', 'News')} > {translate_text(article.category.name, lang)}",
+                    "title": translate_text(article.title, lang),
+                    "snippet": translate_text(article.summary, lang),
                     "url": article.get_absolute_url(),
                 }
             )
@@ -80,9 +82,9 @@ def global_search(request):
         ):
             results.append(
                 {
-                    "section": "Mạng lưới",
-                    "title": branch.name,
-                    "snippet": f"{branch.address} — ĐT: {branch.phone}",
+                    "section": pick(lang, "Mạng lưới", "Network"),
+                    "title": translate_text(branch.name, lang),
+                    "snippet": f"{translate_text(branch.address, lang)} — {pick(lang, 'ĐT:', 'Tel:')} {branch.phone}",
                     "url": "/mang-luoi/",
                 }
             )
@@ -92,9 +94,9 @@ def global_search(request):
         ):
             results.append(
                 {
-                    "section": "Tuyển dụng",
-                    "title": job.title,
-                    "snippet": f"Khu vực: {job.location} — Hạn nộp: {job.deadline:%d/%m/%Y}",
+                    "section": pick(lang, "Tuyển dụng", "Careers"),
+                    "title": translate_text(job.title, lang),
+                    "snippet": f"{pick(lang, 'Khu vực:', 'Location:')} {translate_text(job.location, lang)} — {pick(lang, 'Hạn nộp:', 'Deadline:')} {job.deadline:%d/%m/%Y}",
                     "url": job.get_absolute_url(),
                 }
             )
@@ -128,4 +130,18 @@ def set_language(request):
 def sitemap_view(request):
     """Render structured HTML sitemap of all sections and portals."""
     return render(request, "core/sitemap.html")
+
+
+def favicon_view(request):
+    """Serve clean inline SVG brand icon for /favicon.ico requests."""
+    from django.http import HttpResponse
+
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
+        '<polygon points="24,2 44,13 44,35 24,46 4,35 4,13" '
+        'fill="#146187" stroke="#e0c25c" stroke-width="3"/>'
+        '<text x="24" y="29" text-anchor="middle" fill="#fff" '
+        'font-size="15" font-weight="800" font-family="Arial">BL</text></svg>'
+    )
+    return HttpResponse(svg, content_type="image/svg+xml")
 

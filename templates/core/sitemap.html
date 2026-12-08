@@ -1,45 +1,45 @@
 {% extends "base.html" %}
-{% block title %}Sơ đồ trang — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.sitemap }} — Bao Long Insurance{% endblock %}
 {% block breadcrumb %}
-  {% include "includes/breadcrumb.html" with current_label="Sơ đồ trang (Sitemap)" %}
+  {% include "includes/breadcrumb.html" with current_label=t.sitemap_breadcrumb %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container">
-    <h1>Sơ đồ website Bảo Long Insurance (Django)</h1>
+    <h1>{{ t.sitemap_title }}</h1>
     <div class="grid grid-3" style="margin-top:20px;">
       <div class="card">
-        <h3>Thông tin chung</h3>
+        <h3>{{ t.sitemap_general }}</h3>
         <ul>
-          <li><a href="{% url 'core:home' %}">Trang chủ</a></li>
-          <li><a href="{% url 'cms:about' %}">Giới thiệu</a></li>
-          <li><a href="{% url 'investors:list' %}">Nhà đầu tư</a></li>
-          <li><a href="{% url 'cms:news_list' %}">Tin tức - Sự kiện</a></li>
-          <li><a href="{% url 'cms:policy' %}">Chính sách bảo vệ dữ liệu</a></li>
-          <li><a href="{% url 'cms:contact' %}">Liên hệ</a></li>
+          <li><a href="{% url 'core:home' %}">{{ t.home }}</a></li>
+          <li><a href="{% url 'cms:about' %}">{{ t.about }}</a></li>
+          <li><a href="{% url 'investors:list' %}">{{ t.investors }}</a></li>
+          <li><a href="{% url 'cms:news_list' %}">{{ t.news }}</a></li>
+          <li><a href="{% url 'cms:policy' %}">{{ t.sitemap_privacy }}</a></li>
+          <li><a href="{% url 'cms:contact' %}">{{ t.contact }}</a></li>
         </ul>
       </div>
       <div class="card">
-        <h3>Sản phẩm &amp; Mua trực tuyến</h3>
+        <h3>{{ t.sitemap_products_online }}</h3>
         <ul>
-          <li><a href="{% url 'products:personal_list' %}">Sản phẩm cá nhân</a></li>
-          <li><a href="{% url 'products:enterprise_list' %}">Sản phẩm doanh nghiệp</a></li>
-          <li><a href="{% url 'products:online_list' %}">Sản phẩm trên môi trường mạng</a></li>
-          <li><a href="{% url 'products:disclosure_list' %}">Công bố sản phẩm mới</a></li>
-          <li><a href="{% url 'orders:portal_home' %}">Cổng Bảo Tâm An</a></li>
-          <li><a href="{% url 'orders:register' %}">Đăng ký mua Bảo Tâm An</a></li>
+          <li><a href="{% url 'products:personal_list' %}">{{ t.products_pers }}</a></li>
+          <li><a href="{% url 'products:enterprise_list' %}">{{ t.products_corp }}</a></li>
+          <li><a href="{% url 'products:online_list' %}">{{ t.products_online }}</a></li>
+          <li><a href="{% url 'products:disclosure_list' %}">{{ t.products_new }}</a></li>
+          <li><a href="{% url 'orders:portal_home' %}">{{ t.sitemap_bta_portal }}</a></li>
+          <li><a href="{% url 'orders:register' %}">{{ t.sitemap_bta_register }}</a></li>
         </ul>
       </div>
       <div class="card">
-        <h3>Dịch vụ, Tra cứu &amp; Mạng lưới</h3>
+        <h3>{{ t.sitemap_services }}</h3>
         <ul>
-          <li><a href="{% url 'claims:overview' %}">Bồi thường</a></li>
-          <li><a href="{% url 'lookup:certificate' %}">Tra cứu GCNBH</a></li>
-          <li><a href="{% url 'lookup:payment' %}">Tra cứu thanh toán</a></li>
-          <li><a href="{% url 'lookup:claim_status' %}">Tra cứu tiến độ bồi thường</a></li>
-          <li><a href="{% url 'network:list' %}">Mạng lưới chi nhánh</a></li>
-          <li><a href="{% url 'recruitment:job_list' %}">Tuyển dụng</a></li>
-          <li><a href="{% url 'recruitment:agent_page' %}">Đăng ký làm Đại lý</a></li>
+          <li><a href="{% url 'claims:overview' %}">{{ t.claims }}</a></li>
+          <li><a href="{% url 'lookup:certificate' %}">{{ t.lookup_info }}</a></li>
+          <li><a href="{% url 'lookup:payment' %}">{{ t.lookup_payment }}</a></li>
+          <li><a href="{% url 'lookup:claim_status' %}">{{ t.lookup_claim }}</a></li>
+          <li><a href="{% url 'network:list' %}">{{ t.sitemap_network }}</a></li>
+          <li><a href="{% url 'recruitment:job_list' %}">{{ t.recruitment }}</a></li>
+          <li><a href="{% url 'recruitment:agent_page' %}">{{ t.sitemap_agent_reg }}</a></li>
         </ul>
       </div>
     </div>

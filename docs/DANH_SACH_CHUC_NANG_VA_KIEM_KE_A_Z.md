@@ -1,6 +1,6 @@
 # Thống Kê & Bóc Tách Chức Năng Website Bảo Long Từ A Đến Z (Phần → Chức Năng Lớn → Chức Năng Nhỏ)
 
-- **Mục đích:** Bóc tách và thống kê đầy đủ **website chính [https://baolonginsurance.com.vn/](https://baolonginsurance.com.vn/)** (+ 3 cổng `tracuu`, `thanhtoan`, `bta`) xem có tổng cộng **bao nhiêu Phần (`11` Phần)**, mỗi Phần có **những Chức năng lớn nào (`18` Chức năng lớn)**, và trong từng Chức năng lớn gồm **bao nhiêu Chức năng nhỏ hơn (`68` Chức năng nhỏ)** để 5 thành viên kiểm thử đầy đủ đúng phần mình phụ trách từ A đến Z.
+- **Mục đích:** Bóc tách và thống kê đầy đủ **website chính [https://baolonginsurance.com.vn/](https://baolonginsurance.com.vn/)** (+ 3 cổng `tracuu`, `thanhtoan`, `bta`) xem có tổng cộng **bao nhiêu Phần (`11` Phần)**, mỗi Phần có **những Chức năng lớn nào (`18` Chức năng lớn)**, và trong từng Chức năng lớn gồm **bao nhiêu Chức năng nhỏ hơn (`68` mã CN gốc / tách thành `71` luồng kiểm thử độc lập)** để 5 thành viên kiểm thử đầy đủ đúng phần mình phụ trách từ A đến Z.
 - **File Excel/CSV kèm theo:** [CHUC_NANG_WEBSITE_A_Z.csv](./CHUC_NANG_WEBSITE_A_Z.csv)
 - **Google Sheet theo dõi 5 Tab:** `Dashboard & Tien do` | `Cay Chuc nang (5 Nguoi)` | `Chi tiet 68 Chuc nang` | `Theo doi Test (60 Cases)` | `Huong dan su dung`
 
@@ -11,9 +11,9 @@
 | **TV1 - Đỗ Ngọc Phát** | Trưởng nhóm (Test Lead) — Khung chung, Tìm kiếm & Trang chủ | 2 | Phần 1: Khung Header, Điều hướng Toàn trang & Footer, Phần 2: Tìm kiếm Toàn cục & Trang chủ | 4 | **16** | [TV1_DoNgocPhat.md](./plans/TV1_DoNgocPhat.md) |
 | **TV2 - Lâm Chí Vĩ** | Sản phẩm (Cá nhân/Doanh nghiệp/Môi trường mạng) & Cổng Bảo Tâm An | 2 | Phần 3: Hệ thống Sản phẩm Bảo hiểm, Phần 4: Cổng Mua Trực Tuyến Bảo Tâm An (bta) & Đối tác | 4 | **15** | [TV2_LamChiVi.md](./plans/TV2_LamChiVi.md) |
 | **TV3 - Nguyễn Phan Minh Hiếu** | Bồi thường 5 nhóm & Cổng Tra cứu GCNBH / Thanh toán | 2 | Phần 5: Phân hệ Bồi thường, Phần 6: Cổng Tra cứu Thông tin & Cổng Thanh toán | 2 | **8** | [TV3_NguyenPhanMinhHieu.md](./plans/TV3_NguyenPhanMinhHieu.md) |
-| **TV4 - Huỳnh Thị Kim Trang** | Mạng lưới, Tuyển dụng - Đại lý & Nhà đầu tư | 3 | Phần 7: Mạng lưới Chi nhánh Toàn quốc, Phần 8: Tuyển dụng - Đại lý, Phần 9: Quan hệ Nhà đầu tư | 4 | **15** | [TV4_HuynhThiKimTrang.md](./plans/TV4_HuynhThiKimTrang.md) |
+| **TV4 - Huỳnh Thị Kim Trang** | Mạng lưới, Tuyển dụng - Đại lý & Nhà đầu tư | 3 | Phần 7: Mạng lưới Chi nhánh Toàn quốc, Phần 8: Tuyển dụng - Đại lý, Phần 9: Quan hệ Nhà đầu tư | 4 | **15** *(tách 18 luồng)* | [TV4_HuynhThiKimTrang.md](./plans/TV4_HuynhThiKimTrang.md) |
 | **TV5 - Nguyễn Thị Yến Nhi** | Giới thiệu, Chính sách, Tin tức, Liên hệ & Responsive / Hiệu năng | 2 | Phần 10: Giới thiệu Doanh nghiệp & Chính sách, Phần 11: Tin tức, Liên hệ & Responsive / Cross-Browser / Hiệu năng | 4 | **14** | [TV5_NguyenThiYenNhi.md](./plans/TV5_NguyenThiYenNhi.md) |
-| **TỔNG WEBSITE BẢO LONG** | Website chính + 3 cổng (`tracuu`, `thanhtoan`, `bta`) | **11 Phần** | Từ Phần 1 đến Phần 11 | **18** | **68** | [TEST_PLAN.md](./TEST_PLAN.md) |
+| **TỔNG WEBSITE BẢO LONG** | Website chính + 3 cổng (`tracuu`, `thanhtoan`, `bta`) | **11 Phần** | Từ Phần 1 đến Phần 11 | **18** | **68** *(71 luồng chi tiết)* | [TEST_PLAN.md](./TEST_PLAN.md) |
 
 ---
 
@@ -32,8 +32,8 @@
 | `P05` | Phần 5: Phân hệ Bồi thường | `L09` — 09. Bồi thường 5 nhóm nghiệp vụ, Biểu mẫu & Yêu cầu bồi thường | **4** | TV3 - Nguyễn Phan Minh Hiếu | https://baolonginsurance.com.vn/boi-thuong |
 | `P06` | Phần 6: Cổng Tra cứu Thông tin & Cổng Thanh toán | `L10` — 10. Cổng Tra cứu GCNBH (Xe/Người) & Cổng Thanh toán | **4** | TV3 - Nguyễn Phan Minh Hiếu | https://tracuu.baolonginsurance.com.vn/ |
 | `P07` | Phần 7: Mạng lưới Chi nhánh Toàn quốc | `L11` — 11. Mạng lưới (Lọc 25 Tỉnh/Xã, Bản đồ & 46+ Đơn vị) | **3** | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/mang-luoi |
-| `P08` | Phần 8: Tuyển dụng - Đại lý | `L12` — 12. Tuyển dụng (Lọc vị trí, Chi tiết & Upload CV < 1MB) | **4** | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
-| `P08` | Phần 8: Tuyển dụng - Đại lý | `L13` — 13. Kênh Đại lý (Sticky Nav, 3 FAQ & Form Đăng ký 34 Tỉnh/Xã) | **3** | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
+| `P08` | Phần 8: Tuyển dụng - Đại lý | `L12` — 12. Tuyển dụng (5 vị trí 2026, Lọc, Chi tiết & Upload CV < 1MB) | **4** *(tách 5 luồng)* | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+| `P08` | Phần 8: Tuyển dụng - Đại lý | `L13` — 13. Kênh Đại lý (Sticky Nav, 3 FAQ & Form Đăng ký 34 Tỉnh/Xã) | **3** *(tách 5 luồng)* | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
 | `P09` | Phần 9: Quan hệ Nhà đầu tư | `L14` — 14. Nhà đầu tư (5 chuyên mục, Lọc Năm, PDF & Microsite BCTN) | **5** | TV4 - Huỳnh Thị Kim Trang | https://baolonginsurance.com.vn/nha-dau-tu |
 | `P10` | Phần 10: Giới thiệu Doanh nghiệp & Chính sách | `L15` — 15. Trang Giới thiệu (5 phân đoạn #about-1..4, #about-6) | **4** | TV5 - Nguyễn Thị Yến Nhi | https://baolonginsurance.com.vn/gioi-thieu |
 | `P10` | Phần 10: Giới thiệu Doanh nghiệp & Chính sách | `L16` — 16. Chính sách Bảo vệ & Xử lý Dữ liệu cá nhân | **2** | TV5 - Nguyễn Thị Yến Nhi | https://baolonginsurance.com.vn/chinh-sach |
@@ -63,7 +63,7 @@
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
   | `CN-06` | Footer 4 cột liên kết (Giới thiệu, Sản phẩm, Nhà đầu tư, Bồi thường) | Đếm đủ 4 cột đường dẫn ở chân trang; kiểm tra liên kết cột Nhà đầu tư có trỏ đúng #section-1..#section-5 hay bị đảo vị trí | https://baolonginsurance.com.vn/ |
-  | `CN-07` | Thông tin pháp lý & Mạng xã hội dưới Footer | Địa chỉ 185 Điện Biên Phủ, ĐT +84 028 3823 9219, Hotline 1900 545517, Email, Giấy phép 71GP/KDBH, link Facebook & YouTube | https://baolonginsurance.com.vn/ |
+  | `CN-07` | Thông tin pháp lý & Mạng xã hội dưới Footer | Địa chỉ 185 Điện Biên Phủ (`TP. Hồ Chí Minh`), ĐT `+84 028 3823 9219` (đối chiếu chuẩn quốc tế `+84 28 3823 9219`), Hotline `1900 545517` (`tel:`), Email (`mailto:`), Giấy phép 71GP/KDBH, Copyright (`2022` vs `2026`), không `/` thừa, link Facebook & YouTube | https://baolonginsurance.com.vn/ |
   | `CN-08` | 4 nút nổi góc dưới phải & Trang Sitemap | 4 nút nổi: Lên đầu trang (^), Điện thoại (tel:), Messenger, Zalo OA; cùng trang Sitemap (/sitemap.aspx) liệt kê cây đường dẫn | https://baolonginsurance.com.vn/sitemap.aspx |
 
 #### Phần 2: Tìm kiếm Toàn cục & Trang chủ *(Tổng: 2 Chức năng lớn, 8 Chức năng nhỏ hơn)*
@@ -136,9 +136,9 @@
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
   | `CN-32` | Trang tổng quan Bồi thường liệt kê đủ 5 nhóm nghiệp vụ | 5 nhóm: Sức khỏe & Du lịch, Xe cơ giới, Hàng hóa, Tàu thuyền, Tài sản Kỹ thuật; kiểm tra 5 thẻ/menu dẫn đúng chi tiết | https://baolonginsurance.com.vn/boi-thuong |
-  | `CN-33` | Trang chi tiết từng nhóm bồi thường (Quy trình 4 bước & HSBT) | Nội dung Quy trình 4 bước, Danh mục Hồ sơ bồi thường và số Hotline hỗ trợ 24/7 trên từng nhóm | https://baolonginsurance.com.vn/boi-thuong/boi-thuong-bao-hiem-suc-khoe-du-lich |
-  | `CN-34` | Tải tài liệu PDF & Biểu mẫu Word (.docx) bồi thường | Tải các biểu mẫu BM 01, 02, 03, 19, BM04... (.docx) và PDF quy trình/HSBT xác nhận không lỗi 404 | https://baolonginsurance.com.vn/boi-thuong/bao-hiem-xe-co-gioi-1 |
-  | `CN-35` | Form Yêu cầu giải quyết bồi thường trực tuyến | Các trường: Họ tên, SĐT, Email, Tiêu đề, Nội dung, CAPTCHA; kiểm tra validate rỗng/sai định dạng & CAPTCHA (không gửi spam thật) | https://baolonginsurance.com.vn/boi-thuong |
+  | `CN-33` | Trang chi tiết từng nhóm bồi thường (Quy trình 4 bước & HSBT) | Nội dung Quy trình 4 bước, Danh mục HSBT, Hotline 24/7 (`tel:1900545517`), ghi rõ `Áp dụng từ ngày 01/07/2026`, kiểm tra lỗi lặp tiêu đề `QUY TRÌNH BỒI THƯỜNG`, ký tự `/` thừa ở Footer, SĐT chuẩn `+84 28 3823 9219`, nhất quán `TP. Hồ Chí Minh`, Copyright `2026` & bản dịch `VN/EN` | https://baolonginsurance.com.vn/boi-thuong/boi-thuong-bao-hiem-suc-khoe-du-lich |
+  | `CN-34` | Tải tài liệu PDF & Biểu mẫu Word (.docx) bồi thường | Tải 2 PDF (`Quy trình`, `HSBT`) & đủ 4 biểu mẫu Sức khỏe (`BM 01, 02, 03, 19/QT-CN-01`), kiểm tra link tải **`BM 04/QT-GĐBT-08`** trên Xe cơ giới, URL chuẩn không hậu tố `-1` (`/bao-hiem-xe-co-gioi-1`), không lỗi `404`/mã hóa font tiếng Việt | https://baolonginsurance.com.vn/boi-thuong/bao-hiem-xe-co-gioi-1 |
+  | `CN-35` | Form Yêu cầu giải quyết bồi thường trực tuyến | Các trường: Họ tên, SĐT, Email, Tiêu đề, Nội dung, đính kèm ảnh/PDF (`IMP-01`), chống spam (`IMP-02`: Smart Verify / Turnstile / reCAPTCHA v3 & làm mới không mất dữ liệu); kiểm tra không lặp tiêu đề (`BUG-01`, `BUG-02`), không lộ sẵn validation messages trong DOM tĩnh (`BUG-05`) & gửi email không lỗi SMTP `500` | https://baolonginsurance.com.vn/boi-thuong |
 
 #### Phần 6: Cổng Tra cứu Thông tin & Cổng Thanh toán *(Tổng: 1 Chức năng lớn, 4 Chức năng nhỏ hơn)*
 
@@ -165,22 +165,25 @@
 
 #### Phần 8: Tuyển dụng - Đại lý *(Tổng: 2 Chức năng lớn, 7 Chức năng nhỏ hơn)*
 
-- **Chức năng lớn [`L12`]: 12. Tuyển dụng (Lọc vị trí, Chi tiết & Upload CV < 1MB)** — gồm **4 chức năng nhỏ hơn**:
+- **Chức năng lớn [`L12`]: 12. Tuyển dụng (5 vị trí 2026, Lọc, Chi tiết & Upload CV < 1MB)** — gồm **4 mã CN gốc (tách 5 luồng kiểm thử)**:
 
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
-  | `CN-43` | Bộ lọc Tuyển dụng (Khu vực, Năm) & Bảng vị trí đang mở | 2 dropdown Khu vực/Năm + nút TÌM KIẾM và bảng danh sách vị trí tuyển dụng kèm hạn nộp hồ sơ | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
-  | `CN-44` | Mở rộng chi tiết tin Tuyển dụng | Click vào dòng vị trí xem Điều kiện tuyển dụng, Mô tả công việc, Đơn vị & Email nhận hồ sơ b.ns@baohiembaolong.vn | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
-  | `CN-45` | Form Nộp hồ sơ ứng tuyển qua iframe (JobApplyDialog.aspx) | Nút ỨNG TUYỂN, các trường Họ tên/SĐT/Email/Nội dung, Checkbox Chính sách bảo mật, CAPTCHA & kiểm tra lỗi JS TypeError | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
-  | `CN-46` | Upload CV đính kèm (.rar/.zip/.doc/.docx/.pdf, < 1MB) & Carousel nhân sự | Kiểm tra từ chối file sai định dạng (.exe/.png), file > 1MB, chấp nhận PDF < 1MB (chưa bấm gửi thật) & carousel tin nhân sự | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+  | `CN-43` | Bộ lọc Tuyển dụng (Khu vực, Năm) & Bảng 5 vị trí đang mở | 2 dropdown Khu vực/Năm + nút TÌM KIẾM và bảng danh sách 5 vị trí tuyển dụng (01–05) kèm hạn nộp hồ sơ 31/12/2026 | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+  | `CN-44` | Mở rộng chi tiết tin Tuyển dụng | Click vào dòng vị trí mở accordion xem Điều kiện tuyển dụng, Mô tả công việc, Đơn vị & Email nhận hồ sơ b.ns@baohiembaolong.vn | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+  | `CN-45` | Form Nộp hồ sơ ứng tuyển qua iframe nội tuyến (JobApplyDialog.aspx) | Mở dòng vị trí xổ accordion chứa sẵn iframe JobApplyDialog.aspx (Desktop không có nút ỨNG TUYỂN); kiểm tra các trường Họ tên/SĐT/Email/Nội dung, Checkbox Chính sách bảo mật, CAPTCHA, nút GỬI & lỗi JS TypeError | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+  | `CN-46a` | Upload CV đính kèm (.rar/.zip/.doc/.docx/.pdf, < 1MB) | Kiểm tra tại ô File đính kèm 1 trong iframe JobApplyDialog.aspx: từ chối file sai định dạng (.exe/.png/.jpg), từ chối file >= 1MB, chấp nhận PDF < 1MB (không bấm gửi thật) | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
+  | `CN-46b` | Carousel Tin tức nhân sự & Khối Chính sách nhân sự | Kiểm tra carousel Tin tức nhân sự (6 bài Swiper, nút Next/Prev) và nội dung Chính sách nhân sự cuối trang | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/tuyen-dung |
 
-- **Chức năng lớn [`L13`]: 13. Kênh Đại lý (Sticky Nav, 3 FAQ & Form Đăng ký 34 Tỉnh/Xã)** — gồm **3 chức năng nhỏ hơn**:
+- **Chức năng lớn [`L13`]: 13. Kênh Đại lý (Sticky Nav, 3 FAQ & Form Đăng ký 34 Tỉnh/Xã)** — gồm **3 mã CN gốc (tách 5 luồng kiểm thử)**:
 
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
-  | `CN-47` | Trang Đại lý: Sticky Nav 5 mục, Quyền lợi, E-learning & 3 FAQ | 5 liên kết Sticky Nav nhảy đúng mục: Đại lý Bảo Long, Quyền lợi hoa hồng, E-learning, 3 FAQ đóng/mở, Đăng ký | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
+  | `CN-47a` | Trang Đại lý: Sticky Nav 5 mục (#section-1..#section-5), Quyền lợi & E-learning | Bấm 5 liên kết Sticky Nav (#section-1..#section-5) xác nhận cuộn đúng vùng: Đại lý của Bảo Long, Quyền lợi hoa hồng, Huấn luyện / E-learning, FAQ & Đăng ký | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
+  | `CN-47b` | Trang Đại lý: 3 FAQ Accordion đóng/mở | Đóng/mở lần lượt cả 3 câu hỏi thường gặp trong #section-4 (lưu ý chính tả câu 1) | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
   | `CN-48` | Form Đăng ký làm đại lý: Bộ lọc 34 Tỉnh/Thành -> Phường/Xã | Kiểm tra danh sách 34 Tỉnh/Thành ở mục Đại lý và chọn Tỉnh -> Phường/Xã cập nhật động | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
-  | `CN-49` | Form Đăng ký làm đại lý: CMND/CCCD, Datepicker Ngày cấp, Giới tính & CAPTCHA | Kiểm tra lịch Telerik Ngày cấp, Giới tính radio, Nơi cấp, Mục đích tham gia, Checkbox điều khoản & CAPTCHA | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
+  | `CN-49a` | Form Đăng ký làm đại lý: SĐT, Email, CMND/CCCD, Datepicker Ngày cấp, Giới tính & Mục đích | Kiểm tra validate SĐT, Email, Số CMND/CCCD; lịch Telerik Ngày cấp, Giới tính radio (Nam/Nữ/Không xác định), Nơi cấp & Mục đích tham gia | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
+  | `CN-49b` | Form Đăng ký làm đại lý: CAPTCHA & Rà soát cuối form (không có checkbox điều khoản) | Kiểm tra CAPTCHA, nút GỬI và xác nhận thực tế cuối form hiện KHÔNG có checkbox điều khoản/chính sách dữ liệu cá nhân | https://baolonginsurance.com.vn/tuyen-dung-dai-ly/dai-ly |
 
 #### Phần 9: Quan hệ Nhà đầu tư *(Tổng: 1 Chức năng lớn, 5 Chức năng nhỏ hơn)*
 
@@ -189,9 +192,9 @@
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
   | `CN-50` | 5 chuyên mục Nhà đầu tư (#section-1 đến #section-5) | #section-1 Báo cáo TC, #section-2 BCTN, #section-3 Thông tin cổ đông, #section-4 Quản trị rủi ro, #section-5 Điều lệ | https://baolonginsurance.com.vn/nha-dau-tu |
-  | `CN-51` | Bộ lọc động theo Năm (2026 -> 2015, Tất cả) | Chọn từng Năm trong dropdown từng chuyên mục để xác nhận danh sách báo cáo cập nhật đúng theo năm | https://baolonginsurance.com.vn/nha-dau-tu |
+  | `CN-51` | Bộ lọc động theo Năm từng mục (BCTC 2026->2015, BCTN 2025->2017, Cổ đông 2026->2020, QTRR 2026->2023, Tất cả) | Chọn từng Năm trong dropdown 5 chuyên mục (ví dụ BCTC 2026->2015 / mẫu 2025->Tất cả) để xác nhận danh sách báo cáo cập nhật đúng theo năm | https://baolonginsurance.com.vn/nha-dau-tu |
   | `CN-52` | Tải file PDF Báo cáo tài chính, Quản trị rủi ro & Điều lệ lần 14 | Mở/tải các tệp PDF kiểm tra tình trạng HTTP 200, nội dung hiển thị đúng tiêu đề | https://baolonginsurance.com.vn/nha-dau-tu |
-  | `CN-53` | Báo cáo thường niên (bctn20xx) & Rà soát link Thông tin cổ đông | Kiểm tra các link BCTN 2017–2025 và phát hiện các link tài liệu giả file-examples.com còn sót ở mục Thông tin cổ đông | https://baolonginsurance.com.vn/nha-dau-tu |
+  | `CN-53` | Báo cáo thường niên (bctn20xx) & Rà soát link mẫu giả (Thông tin cổ đông / BCTC) | Kiểm tra các link BCTN 2022–2025 (bctn20xx) & 2017–2021 (PDF), phát hiện link tài liệu giả file-examples.com (Cổ đông 2020–2022) & africau.edu (BCTC Quý I/2022) | https://baolonginsurance.com.vn/nha-dau-tu |
   | `CN-54` | Khớp 5 liên kết cột Nhà đầu tư dưới Footer tới đúng #section-1..#section-5 | Kiểm tra link Quản trị rủi ro và Điều lệ ở Footer có đang bị tráo #section-4/#section-5 không | https://baolonginsurance.com.vn/nha-dau-tu |
 
 ### TV5 - Nguyễn Thị Yến Nhi — Giới thiệu, Chính sách, Tin tức, Liên hệ & Responsive / Hiệu năng (2 Phần | 4 Chức năng lớn | 14 Chức năng nhỏ hơn)
@@ -227,7 +230,7 @@
 
   | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
   | :---: | :--- | :--- | :--- |
-  | `CN-63` | Trang Liên hệ: Thông tin trụ sở & Tải 2 PDF Quy trình khách hàng | Địa chỉ 185 Điện Biên Phủ, Hotline 1900 545517, Email info@baohiembaolong.vn, ĐT +84 02838239219 và tải 2 PDF quy trình | https://baolonginsurance.com.vn/lien-he |
+  | `CN-63` | Trang Liên hệ: Thông tin trụ sở & Tải 2 PDF Quy trình khách hàng | Địa chỉ 185 Điện Biên Phủ (`TP. Hồ Chí Minh`), Hotline `1900 545517` (`tel:`), Email `info@baohiembaolong.vn` (`mailto:`), ĐT chuẩn quốc tế `+84 28 3823 9219` (web gốc `+84 02838239219`) và tải 2 PDF quy trình | https://baolonginsurance.com.vn/lien-he |
   | `CN-64` | Form Liên hệ trực tuyến (Validate & Bảo mật đầu vào) | Kiểm tra Họ tên, SĐT, Email, Nội dung, CAPTCHA khi bỏ trống, nhập sai Email/SĐT, chuỗi HTML/XSS (không spam gửi thật) | https://baolonginsurance.com.vn/lien-he |
   | `CN-65` | Giao diện Mobile (375x812) & Ngăn kéo #mobileMenu | Kiểm tra nút menu 3 gạch mở #mobileMenu (ô tìm kiếm + 11 menu), không bị tràn ngang và 4 nút nổi không che mất nút form | https://baolonginsurance.com.vn/ |
   | `CN-66` | Giao diện Tablet (768x1024) trên các bảng & cổng phụ | Kiểm tra bảng quyền lợi, bảng tuyển dụng, form đại lý, bản đồ Mạng lưới và 3 cổng phụ hiển thị gọn không vỡ khung | https://baolonginsurance.com.vn/ |

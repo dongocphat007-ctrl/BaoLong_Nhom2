@@ -1,38 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Đăng ký hợp đồng Bảo Tâm An — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.bta_reg_bc }} — {{ t.bta_online_bc }}{% endblock %}
 {% block breadcrumb %}
   {% url 'orders:portal_home' as bta_url %}
-  {% include "includes/breadcrumb.html" with parent_label="Bảo Tâm An" parent_url=bta_url current_label="Đăng ký hợp đồng" %}
+  {% include "includes/breadcrumb.html" with parent_label=t.bta_online_bc parent_url=bta_url current_label=t.bta_reg_bc %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container" style="max-width:820px;">
-    <h1>Đăng ký Hợp đồng Bảo hiểm Bảo Tâm An</h1>
-    <p style="color:var(--bl-muted);">Bước 1: Điền thông tin &amp; chọn gói quyền lợi → Bước 2: Xác nhận thanh toán → Bước 3: Nhận mã GCNBH.</p>
+    <h1>{{ t.bta_reg_h1 }}</h1>
+    <p style="color:var(--bl-muted);">{{ t.bta_reg_steps }}</p>
 
     <div class="form-card" style="margin-top:16px;">
       <form method="post">
         {% csrf_token %}
         {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
 
-        <h3>1. Thông tin người mua bảo hiểm</h3>
+        <h3>{{ t.bta_step1 }}</h3>
         <div class="grid grid-3">
           <div class="form-group">{{ form.buyer_name.label_tag }}{{ form.buyer_name }}{{ form.buyer_name.errors }}</div>
           <div class="form-group">{{ form.buyer_email.label_tag }}{{ form.buyer_email }}{{ form.buyer_email.errors }}</div>
           <div class="form-group">{{ form.buyer_phone.label_tag }}{{ form.buyer_phone }}{{ form.buyer_phone.errors }}</div>
         </div>
 
-        <h3 style="margin-top:16px;">2. Thông tin gói bảo hiểm &amp; Tính phí tự động</h3>
+        <h3 style="margin-top:16px;">{{ t.bta_step2 }}</h3>
         <div class="grid grid-3">
           <div class="form-group">{{ form.plan.label_tag }}{{ form.plan }}{{ form.plan.errors }}</div>
           <div class="form-group">{{ form.billing_cycle.label_tag }}{{ form.billing_cycle }}{{ form.billing_cycle.errors }}</div>
           <div class="form-group">
-            <label for="bta_fee_preview">Phí thanh toán mỗi kỳ</label>
+            <label for="bta_fee_preview">{{ t.bta_fee_label }}</label>
             <input id="bta_fee_preview" type="text" readonly disabled style="background:#eff6ff;font-weight:700;color:var(--bl-blue-dark);">
           </div>
         </div>
 
-        <h3 style="margin-top:16px;">3. Thông tin người được bảo hiểm</h3>
+        <h3 style="margin-top:16px;">{{ t.bta_step3 }}</h3>
         <div class="grid grid-2">
           <div class="form-group">{{ form.insured_name.label_tag }}{{ form.insured_name }}{{ form.insured_name.errors }}</div>
           <div class="form-group">{{ form.insured_dob.label_tag }}{{ form.insured_dob }}{{ form.insured_dob.errors }}</div>
@@ -44,12 +44,12 @@
         <div class="form-group" style="margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
             {{ form.agreed_terms }}
-            <span>Tôi đồng ý với <a href="{% url 'cms:policy' %}" target="_blank">Quy tắc &amp; Chính sách bảo vệ dữ liệu cá nhân</a> của Bảo Long.</span>
+            <span>{{ t.bta_agree_prefix }} <a href="{% url 'cms:policy' %}" target="_blank">{{ t.bta_agree_link }}</a> {{ t.bta_agree_suffix }}</span>
           </label>
           {{ form.agreed_terms.errors }}
         </div>
 
-        <button class="btn btn-primary" type="submit">Tiếp tục xác nhận đơn hàng</button>
+        <button class="btn btn-primary" type="submit">{{ t.bta_continue }}</button>
       </form>
     </div>
   </div>

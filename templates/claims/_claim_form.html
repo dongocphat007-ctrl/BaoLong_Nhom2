@@ -1,0 +1,54 @@
+<div class="form-card" style="margin-top:32px;max-width:780px;">
+  <h2 style="margin-top:0;">{{ t.claim_online_h }}</h2>
+  <p style="color:var(--bl-muted);margin-top:-6px;margin-bottom:18px;">{{ t.claim_form_sub }}</p>
+  <form method="post" enctype="multipart/form-data" novalidate data-claim-form>
+    {% csrf_token %}
+    <div class="bl-hp-field" aria-hidden="true">{{ form.website }}</div>
+    {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="grid grid-2">
+      <div class="form-group" data-field="full_name">{{ form.full_name.label_tag }}{{ form.full_name }}{{ form.full_name.errors }}</div>
+      <div class="form-group" data-field="phone">{{ form.phone.label_tag }}{{ form.phone }}{{ form.phone.errors }}</div>
+      <div class="form-group" data-field="email">{{ form.email.label_tag }}{{ form.email }}{{ form.email.errors }}</div>
+      <div class="form-group" data-field="policy_number">{{ form.policy_number.label_tag }}{{ form.policy_number }}{{ form.policy_number.errors }}</div>
+    </div>
+    <div class="form-group" data-field="title">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}</div>
+    <div class="form-group" data-field="content">{{ form.content.label_tag }}{{ form.content }}{{ form.content.errors }}</div>
+    <div class="form-group" data-field="attachment">
+      {{ form.attachment.label_tag }}
+      {{ form.attachment }}
+      {% if form.attachment.help_text %}<small class="bl-help-text">{{ form.attachment.help_text }}</small>{% endif %}
+      {{ form.attachment.errors }}
+    </div>
+
+    <div class="form-group bl-verify-box" data-field="verification_code">
+      <div class="bl-verify-head">
+        <span><strong>{{ t.claim_verify_title }}</strong></span>
+        <span class="card-cat-pill">{{ t.claim_verify_badge }}</span>
+      </div>
+      {% if verify_provider == 'turnstile' %}
+        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        {{ form.verification_code.errors }}
+      {% elif verify_provider == 'recaptcha' %}
+        <input type="hidden" name="g-recaptcha-response" id="id_g_recaptcha_response">
+        <script src="https://www.google.com/recaptcha/api.js?render={{ recaptcha_site_key }}"></script>
+        {{ form.verification_code.errors }}
+      {% else %}
+        <div class="bl-verify-row">
+          <span class="bl-verify-question" data-verify-question>{{ verify_question }}</span>
+          <div style="flex:1;min-width:170px;">{{ form.verification_code }}</div>
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-verify-refresh
+            data-refresh-url="{% url 'claims:refresh_verification' %}"
+          >{{ t.claim_verify_refresh }}</button>
+        </div>
+        <small class="bl-help-text">{{ t.claim_verify_hint }}</small>
+        {{ form.verification_code.errors }}
+      {% endif %}
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+  </form>
+</div>

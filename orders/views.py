@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from core.i18n import get_lang, localize_form, pick
 from lookup.models import PaymentRecord, PolicyCertificate
 from orders.forms import BaoTamAnOrderForm
 from orders.models import InsuranceOrder, InsurancePlan
@@ -31,6 +32,7 @@ def portal_home(request):
 
 def register_order(request):
     """Display and process the Bao Tam An registration & auto-calculation form."""
+    lang = get_lang(request)
     plans = InsurancePlan.objects.all()
     plan_pricing = {
         str(p.pk): {"month": p.monthly_fee, "year": p.yearly_fee} for p in plans
@@ -46,13 +48,21 @@ def register_order(request):
             order.save()
             messages.success(
                 request,
-                f"Đã khởi tạo đơn đăng ký {order.order_code}. Vui lòng xác nhận thanh toán.",
+                pick(
+                    lang,
+                    f"Đã khởi tạo đơn đăng ký {order.order_code}. Vui lòng xác nhận thanh toán.",
+                    f"Application {order.order_code} created. Please proceed to confirm payment.",
+                ),
             )
             return redirect("orders:order_detail", order_code=order.order_code)
+        localize_form(form, lang)
     else:
         initial_plan = plans.first()
-        form = BaoTamAnOrderForm(
-            initial={"plan": initial_plan.pk if initial_plan else None, "billing_cycle": "year"}
+        form = localize_form(
+            BaoTamAnOrderForm(
+                initial={"plan": initial_plan.pk if initial_plan else None, "billing_cycle": "year"}
+            ),
+            lang,
         )
 
     return render(
@@ -107,21 +117,30 @@ def confirm_payment(request, order_code):
         )
         messages.success(
             request,
-            f"Thanh toán thành công! Mã GCNBH / Hợp đồng của bạn là {order.order_code}.",
+            pick(
+                get_lang(request),
+                f"Thanh toán thành công! Mã GCNBH / Hợp đồng của bạn là {order.order_code}.",
+                f"Payment confirmed! Your Policy / e-Certificate code is {order.order_code}.",
+            ),
         )
     return redirect("orders:order_detail", order_code=order.order_code)
 
 
 def customer_login(request):
     """Sign in to view personal Bao Tam An orders."""
+    lang = get_lang(request)
     if request.method == "POST":
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             login(request, form.get_user())
-            messages.success(request, "Đăng nhập thành công.")
+            messages.success(
+                request,
+                pick(lang, "Đăng nhập thành công.", "Signed in successfully."),
+            )
             return redirect("orders:portal_home")
+        localize_form(form, lang)
     else:
-        form = AuthenticationForm(request)
+        form = localize_form(AuthenticationForm(request), lang)
     return render(request, "orders/login.html", {"form": form})
 
 

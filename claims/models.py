@@ -1,5 +1,6 @@
 """Models for claim guidelines, downloadable forms, and online claim submissions."""
 
+from datetime import date
 import uuid
 from django.db import models
 from django.urls import reverse
@@ -13,6 +14,10 @@ class ClaimGuide(models.Model):
     title = models.CharField(max_length=150)
     slug = models.SlugField(unique=True)
     summary = models.TextField()
+    effective_date = models.DateField(
+        "Ngày hiệu lực áp dụng",
+        default=date(2026, 7, 1),
+    )
     steps_content = models.TextField(help_text="Các bước quy trình bồi thường")
     documents_required = models.TextField(help_text="Danh mục chứng từ hồ sơ")
     process_pdf = models.FileField(

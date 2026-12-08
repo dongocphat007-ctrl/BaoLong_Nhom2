@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ page_title }} — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ page_title }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
   {% include "includes/breadcrumb.html" with current_label=page_title %}
 {% endblock %}
@@ -11,12 +11,12 @@
       {% for prod in products %}
         <div class="card">
           <div>
-            <small style="color:var(--bl-gold);font-weight:700;">{{ prod.category.name }}</small>
-            <h3>{{ prod.name }}</h3>
-            <p style="color:var(--bl-muted);font-size:14px;">{{ prod.summary }}</p>
+            <small style="color:var(--bl-gold);font-weight:700;">{{ prod.category.name|tr:current_lang }}</small>
+            <h3>{{ prod.name|tr:current_lang }}</h3>
+            <p style="color:var(--bl-muted);font-size:14px;">{{ prod.summary|tr:current_lang }}</p>
           </div>
           <a class="btn btn-primary" href="{{ prod.get_absolute_url }}">
-            {% if prod.is_online_bta %}Đăng ký mua ngay{% else %}Xem chi tiết{% endif %}
+            {% if prod.is_online_bta %}{{ t.prod_buy_now }}{% else %}{{ t.view_detail }}{% endif %}
           </a>
         </div>
       {% endfor %}

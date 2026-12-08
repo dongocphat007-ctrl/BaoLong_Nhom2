@@ -1,60 +1,129 @@
 {% extends "base.html" %}
-{% block title %}Nhà đầu tư — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.investors }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
-  {% include "includes/breadcrumb.html" with current_label="Nhà đầu tư" %}
+  {% include "includes/breadcrumb.html" with current_label=t.investors %}
 {% endblock %}
 {% block content %}
+<section class="hero-bctn" style="padding:40px 0 48px;">
+  <div class="hero-wireframe-bg" data-parallax="0.14" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path data-scroll-draw d="M0 260 L290 190 L610 230 L960 120 L1440 70" stroke="var(--bl-gold-1)" stroke-width="1.5" stroke-opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="container">
+    <span class="hero-season-chip">{{ active_theme.badge_label|tr:current_lang }}</span>
+    <div class="hero-script" style="margin-top:8px;">{{ t.investor_script }}</div>
+    <h1 class="hero-display" data-letter-reveal style="font-size:clamp(26px,3.2vw,40px);">{{ t.investor_title }}</h1>
+    <p class="hero-sub" style="margin-bottom:0;">{{ t.investor_sub }}</p>
+  </div>
+</section>
+
+<nav id="bl-floating-nav" class="bl-floating-nav" aria-label="{{ t.investors }}">
+  {% for block in section_blocks %}
+    <a href="#{{ block.anchor }}" class="fnav-pill {% if forloop.first %}active{% endif %}" data-spy-link>{{ block.label|tr:current_lang }}</a>
+  {% endfor %}
+</nav>
+
 <section class="section">
   <div class="container">
-    <h1>Quan hệ Cổ đông &amp; Nhà đầu tư</h1>
+    <div class="bl-chart-card js-reveal">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="bl-eyebrow">{{ t.investor_eyebrow }}</span>
+          <h3 style="margin:0;color:var(--bl-primary);">{{ t.investor_chart_title }}</h3>
+        </div>
+        <span class="card-cat-pill">{{ t.investor_chart_pill }}</span>
+      </div>
+      <div class="bl-bar-grid" aria-label="{{ t.investor_chart_title }}">
+        <div class="bl-bar-col">
+          <span class="bl-bar-val">1.890</span>
+          <div class="bl-bar-fill" data-bar-pct="56"></div>
+          <span class="bl-bar-yr">2021</span>
+        </div>
+        <div class="bl-bar-col">
+          <span class="bl-bar-val">2.110</span>
+          <div class="bl-bar-fill" data-bar-pct="66"></div>
+          <span class="bl-bar-yr">2022</span>
+        </div>
+        <div class="bl-bar-col">
+          <span class="bl-bar-val">2.340</span>
+          <div class="bl-bar-fill" data-bar-pct="75"></div>
+          <span class="bl-bar-yr">2023</span>
+        </div>
+        <div class="bl-bar-col">
+          <span class="bl-bar-val">2.560</span>
+          <div class="bl-bar-fill" data-bar-pct="86"></div>
+          <span class="bl-bar-yr">2024</span>
+        </div>
+        <div class="bl-bar-col">
+          <span class="bl-bar-val">2.774</span>
+          <div class="bl-bar-fill" data-bar-pct="98"></div>
+          <span class="bl-bar-yr">2025</span>
+        </div>
+      </div>
+    </div>
 
-    <div class="form-card" style="margin:16px 0;">
+    <div class="form-card js-reveal" style="margin:18px 0 12px;">
       <form method="get" action="{% url 'investors:list' %}" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;">
         <div class="form-group" style="margin-bottom:0;min-width:180px;">
-          <label for="ir_year">Lọc theo Năm</label>
+          <label for="ir_year">{{ t.investor_filter_year }}</label>
           <select id="ir_year" name="year" onchange="this.form.submit()">
-            <option value="">Tất cả năm</option>
+            <option value="">{{ t.investor_all_years }}</option>
             {% for yr in available_years %}
               <option value="{{ yr }}" {% if selected_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
             {% endfor %}
           </select>
         </div>
         <div class="form-group" style="margin-bottom:0;min-width:220px;">
-          <label for="ir_category">Chuyên mục</label>
+          <label for="ir_category">{{ t.investor_filter_cat }}</label>
           <select id="ir_category" name="category" onchange="this.form.submit()">
-            <option value="">Tất cả chuyên mục</option>
+            <option value="">{{ t.investor_all_cats }}</option>
             {% for block in section_blocks %}
-              <option value="{{ block.code }}" {% if selected_category == block.code %}selected{% endif %}>{{ block.label }}</option>
+              <option value="{{ block.code }}" {% if selected_category == block.code %}selected{% endif %}>{{ block.label|tr:current_lang }}</option>
             {% endfor %}
           </select>
         </div>
-        <a class="btn btn-outline" href="{% url 'investors:list' %}">Xem tất cả</a>
+        <a class="btn btn-outline-pill" href="{% url 'investors:list' %}">{{ t.investor_reset }}</a>
       </form>
     </div>
 
     {% for block in section_blocks %}
-      <div id="{{ block.anchor }}" style="margin-top:32px;">
-        <h2>{{ block.label }}</h2>
-        <div class="grid grid-2">
+      <div id="{{ block.anchor }}" style="margin-top:38px;">
+        <div class="ir-sec-head js-reveal">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="item-cta">{{ forloop.counter|stringformat:"02d" }}</span>
+            <h2 style="margin:0;color:var(--bl-primary);font-weight:300;">{{ block.label|tr:current_lang }}</h2>
+          </div>
+          <label class="ir-sec-filter">
+            <span>{{ t.investor_sec_year }}</span>
+            <select class="ir-section-year" data-category="{{ block.code }}" data-api="{% url 'investors:filter_api' %}" data-target="ir-grid-{{ block.code }}">
+              <option value="">{{ t.all }}</option>
+              {% for yr in block.years %}
+                <option value="{{ yr }}" {% if selected_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+        <div id="ir-grid-{{ block.code }}" class="grid grid-auto">
           {% for doc in block.documents %}
-            <div class="card">
+            <div class="card card-luxury js-reveal">
               <div>
-                <small style="color:var(--bl-gold);font-weight:700;">Năm {{ doc.year }} • Công bố: {{ doc.published_date|date:"d/m/Y" }}</small>
-                <h3 style="margin:6px 0;">{{ doc.title }}</h3>
-                {% if doc.summary %}<p style="color:var(--bl-muted);font-size:14px;">{{ doc.summary }}</p>{% endif %}
+                <small class="news-meta">{% if current_lang == 'en' %}Year{% else %}Năm{% endif %} {{ doc.year }} • {{ t.investor_published }} {{ doc.published_date|date:"d/m/Y" }}</small>
+                <h3 style="margin:6px 0;">{{ doc.title|tr:current_lang }}</h3>
+                {% if doc.summary %}<p class="card-summary">{{ doc.summary|tr:current_lang }}</p>{% endif %}
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                {% if doc.pdf_file %}
-                  <a class="btn btn-primary" href="{{ doc.pdf_file.url }}" target="_blank">Tải tài liệu PDF</a>
-                {% elif doc.external_url %}
-                  <a class="btn btn-outline" href="{{ doc.external_url }}" target="_blank" rel="noopener">Mở báo cáo trực tuyến</a>
+                {% if doc.external_url %}
+                  <a class="btn btn-gold-gradient" href="{{ doc.external_url }}" target="_blank" rel="noopener">{{ t.investor_open_online }}</a>
+                {% elif doc.pdf_file %}
+                  <a class="btn btn-primary" href="{{ doc.pdf_file.url }}" target="_blank" rel="noopener">{{ t.investor_download_pdf }}</a>
                 {% else %}
-                  <span style="color:var(--bl-muted);font-size:13px;">Tài liệu lưu trữ nội bộ</span>
+                  <a class="btn btn-primary" href="{% url 'investors:download_pdf' doc.pk %}" target="_blank" rel="noopener">{{ t.investor_download_pdf }}</a>
                 {% endif %}
               </div>
             </div>
           {% empty %}
-            <p style="color:var(--bl-muted);">Không có tài liệu phù hợp với bộ lọc năm đã chọn.</p>
+            <p style="color:var(--bl-muted);">{{ t.investor_empty }}</p>
           {% endfor %}
         </div>
       </div>
@@ -62,4 +131,3 @@
   </div>
 </section>
 {% endblock %}
-

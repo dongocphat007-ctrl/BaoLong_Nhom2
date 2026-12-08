@@ -51,7 +51,7 @@
 
 | Mã CN | Chức năng nhỏ hơn | Chi tiết thành phần cần kiểm thử trên Website | URL thực tế |
 | :---: | :--- | :--- | :--- |
-| `CN-63` | Trang Liên hệ: Thông tin trụ sở & Tải 2 PDF Quy trình khách hàng | Địa chỉ 185 Điện Biên Phủ, Hotline 1900 545517, Email info@baohiembaolong.vn, ĐT +84 02838239219 và tải 2 PDF quy trình | https://baolonginsurance.com.vn/lien-he |
+| `CN-63` | Trang Liên hệ: Thông tin trụ sở & Tải 2 PDF Quy trình khách hàng | Địa chỉ 185 Điện Biên Phủ (`TP. Hồ Chí Minh`), Hotline `1900 545517` (`tel:`), Email `info@baohiembaolong.vn` (`mailto:`), ĐT đối chiếu chuẩn quốc tế `+84 28 3823 9219` (web gốc `+84 02838239219`) và tải 2 PDF quy trình | https://baolonginsurance.com.vn/lien-he |
 | `CN-64` | Form Liên hệ trực tuyến (Validate & Bảo mật đầu vào) | Kiểm tra Họ tên, SĐT, Email, Nội dung, CAPTCHA khi bỏ trống, nhập sai Email/SĐT, chuỗi HTML/XSS (không spam gửi thật) | https://baolonginsurance.com.vn/lien-he |
 | `CN-65` | Giao diện Mobile (375x812) & Ngăn kéo #mobileMenu | Kiểm tra nút menu 3 gạch mở #mobileMenu (ô tìm kiếm + 11 menu), không bị tràn ngang và 4 nút nổi không che mất nút form | https://baolonginsurance.com.vn/ |
 | `CN-66` | Giao diện Tablet (768x1024) trên các bảng & cổng phụ | Kiểm tra bảng quyền lợi, bảng tuyển dụng, form đại lý, bản đồ Mạng lưới và 3 cổng phụ hiển thị gọn không vỡ khung | https://baolonginsurance.com.vn/ |

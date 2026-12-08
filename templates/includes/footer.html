@@ -1,36 +1,51 @@
 <footer class="site-footer">
-  <div class="container">
+  <div class="bl-footer-gold-bar">
+    <div class="container bl-footer-gold-inner">
+      <div>
+        <span class="bl-footer-gold-eyebrow">BAO LONG INSURANCE • {% if current_lang == 'en' %}STEADFAST TRUST{% else %}VỮNG NIỀM TIN{% endif %}</span>
+        <h3>{{ t.footer_cta }}</h3>
+      </div>
+      <div class="bl-footer-gold-actions">
+        <a class="btn btn-white-pill" href="{% url 'orders:portal_home' %}">{{ t.cta_buy_bta }}</a>
+        {% if request.user.is_staff %}
+        <a class="btn btn-dark-pill" href="/admin/core/seasonaltheme/">{{ t.footer_admin }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="container bl-footer-body">
     <div class="grid grid-4">
       <div>
-        <h4>Giới thiệu</h4>
-        <p><a href="{% url 'cms:about' %}#about-1">Giới thiệu chung</a></p>
-        <p><a href="{% url 'cms:about' %}#about-2">Tầm nhìn - Sứ mệnh</a></p>
-        <p><a href="{% url 'cms:about' %}#about-3">Lịch sử hình thành</a></p>
-        <p><a href="{% url 'cms:about' %}#about-4">Cơ cấu tổ chức</a></p>
-        <p><a href="{% url 'cms:about' %}#about-6">Thành tựu đạt được</a></p>
+        <h4>{{ t.footer_about_h }}</h4>
+        <p><a href="{% url 'cms:about' %}#about-1">{{ t.footer_about_general }}</a></p>
+        <p><a href="{% url 'cms:about' %}#about-2">{{ t.footer_about_vision }}</a></p>
+        <p><a href="{% url 'cms:about' %}#about-3">{{ t.footer_about_history }}</a></p>
+        <p><a href="{% url 'cms:about' %}#about-4">{{ t.footer_about_org }}</a></p>
+        <p><a href="{% url 'cms:about' %}#about-6">{{ t.footer_about_awards }}</a></p>
       </div>
       <div>
-        <h4>Sản phẩm &amp; Dịch vụ</h4>
-        <p><a href="{% url 'products:personal_list' %}">Sản phẩm cá nhân</a></p>
-        <p><a href="{% url 'products:enterprise_list' %}">Sản phẩm doanh nghiệp</a></p>
-        <p><a href="{% url 'products:online_list' %}">Sản phẩm môi trường mạng</a></p>
-        <p><a href="{% url 'orders:portal_home' %}">Bảo Tâm An trực tuyến</a></p>
-        <p><a href="{% url 'claims:overview' %}">Bồi thường</a></p>
+        <h4>{{ t.footer_products_h }}</h4>
+        <p><a href="{% url 'products:personal_list' %}">{{ t.products_pers }}</a></p>
+        <p><a href="{% url 'products:enterprise_list' %}">{{ t.products_corp }}</a></p>
+        <p><a href="{% url 'products:online_list' %}">{{ t.products_online }}</a></p>
+        <p><a href="{% url 'orders:portal_home' %}">{{ t.footer_bta_online }}</a></p>
+        <p><a href="{% url 'claims:overview' %}">{{ t.claims }}</a></p>
       </div>
       <div>
-        <h4>Nhà đầu tư</h4>
-        <p><a href="{% url 'investors:list' %}#section-1">Báo cáo tài chính</a></p>
-        <p><a href="{% url 'investors:list' %}#section-2">Báo cáo thường niên</a></p>
-        <p><a href="{% url 'investors:list' %}#section-3">Thông tin cổ đông</a></p>
-        <p><a href="{% url 'investors:list' %}#section-4">Báo cáo quản trị rủi ro</a></p>
-        <p><a href="{% url 'investors:list' %}#section-5">Điều lệ</a></p>
+        <h4>{{ t.footer_investors_h }}</h4>
+        <p><a href="{% url 'investors:list' %}#section-1">{{ t.footer_fin_reports }}</a></p>
+        <p><a href="{% url 'investors:list' %}#section-2">{{ t.footer_annual_reports }}</a></p>
+        <p><a href="{% url 'investors:list' %}#section-3">{{ t.footer_shareholders }}</a></p>
+        <p><a href="{% url 'investors:list' %}#section-4">{{ t.footer_risk_reports }}</a></p>
+        <p><a href="{% url 'investors:list' %}#section-5">{{ t.footer_charter }}</a></p>
       </div>
       <div>
-        <h4>{{ site_setting.company_name }}</h4>
-        <p>{{ site_setting.address }}</p>
-        <p>ĐT: {{ site_setting.phone }}</p>
-        <p>Hotline: {{ site_setting.hotline }}</p>
-        <p>Email: {{ site_setting.email }}</p>
+        <h4>{{ site_setting.company_name|tr:current_lang }}</h4>
+        <p>{{ site_setting.address|tr:current_lang }}</p>
+        <p>{{ t.footer_tel_prefix }} <a href="tel:{{ site_setting.phone|cut:' ' }}">{{ site_setting.phone }}</a></p>
+        <p>Hotline: <a href="tel:{{ site_setting.hotline|cut:' ' }}">{{ site_setting.hotline }}</a></p>
+        <p>Email: <a href="mailto:{{ site_setting.email }}">{{ site_setting.email }}</a></p>
         <p>
           <a href="{{ site_setting.facebook_url }}" target="_blank" rel="noopener">Facebook</a> |
           <a href="{{ site_setting.youtube_url }}" target="_blank" rel="noopener">YouTube</a> |
@@ -39,9 +54,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>{{ site_setting.license_info }}</span>
-      <span>BaoLong_Nhom2 — Django Educational Project</span>
+      <span>Copyright &copy; {% now "Y" %} Bao Long Insurance. {{ site_setting.license_info|tr:current_lang }}</span>
+      <span>{{ t.footer_active_theme }} <strong>{{ active_theme.name|tr:current_lang }}</strong> • BaoLong_Nhom2</span>
     </div>
   </div>
 </footer>
-

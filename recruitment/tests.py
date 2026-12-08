@@ -24,11 +24,22 @@ class RecruitmentTests(ViewRunnerMixin, TestCase):
         super().tearDownClass()
 
     def test_job_list_filter(self):
+        self.assertEqual(JobPosting.objects.filter(is_active=True).count(), 5)
+        res_all = self.rf_get(reverse("recruitment:job_list"))
+        self.assertEqual(res_all.status_code, 200)
+        html_all = res_all.content.decode("utf-8")
+        self.assertIn("05", html_all)
+        self.assertIn("hrNewsCarousel", html_all)
+        self.assertIn("Chính sách nhân sự", html_all)
+
+        # Official URL alias also resolves 200
+        self.assertEqual(self.rf_get(reverse("recruitment:job_list_alias")).status_code, 200)
+
         res = self.rf_get(
             reverse("recruitment:job_list"), {"location": "Thành phố Hà Nội"}
         )
         self.assertEqual(res.status_code, 200)
-        self.assertIn("Chuyên viên Bồi thường Xe cơ giới", res.content.decode("utf-8"))
+        self.assertIn("Giám đốc Công ty Thành viên", res.content.decode("utf-8"))
 
     def test_cv_upload_validation_and_submission(self):
         job = JobPosting.objects.first()
@@ -118,3 +129,36 @@ class RecruitmentTests(ViewRunnerMixin, TestCase):
         )
         self.assertEqual(good_res.status_code, 302)
         self.assertEqual(AgentRegistration.objects.count(), 1)
+
+    def test_agent_page_34_provinces_sticky_nav_and_negative_formats(self):
+        res = self.rf_get(reverse("recruitment:agent_page"))
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode("utf-8")
+        self.assertEqual(Province.objects.count(), 34)
+        for anchor in ("#section-1", "#section-2", "#section-3", "#section-4", "#section-5"):
+            self.assertIn(anchor, html)
+        self.assertNotIn("agreed_terms", html)
+        self.assertEqual(self.rf_get(reverse("recruitment:agent_page_alias")).status_code, 200)
+
+        hcm = Province.objects.get(name="TP. Hồ Chí Minh")
+        hcm_ward = Ward.objects.filter(province=hcm).first()
+        bad_format_res = self.rf_post(
+            reverse("recruitment:agent_page"),
+            {
+                "full_name": "Đại Lý Sai",
+                "phone": "123",
+                "email": "sai@",
+                "province": hcm.pk,
+                "ward": hcm_ward.pk,
+                "id_number": "abc123",
+                "issue_date": "2022-05-10",
+                "issue_place": "Hà Nội",
+                "gender": "Nam",
+                "purpose": "Test validation",
+            },
+        )
+        self.assertEqual(bad_format_res.status_code, 200)
+        err_html = bad_format_res.content.decode("utf-8")
+        self.assertIn("Số điện thoại không hợp lệ", err_html)
+        self.assertIn("Số CMND/CCCD phải gồm 9 đến 12 chữ số", err_html)
+        self.assertEqual(AgentRegistration.objects.count(), 0)

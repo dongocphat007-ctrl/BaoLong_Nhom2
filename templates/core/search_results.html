@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Tìm kiếm — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.search_btn }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
-  {% include "includes/breadcrumb.html" with current_label="Tìm kiếm" %}
+  {% include "includes/breadcrumb.html" with current_label=t.search_btn %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container" style="max-width:900px;">
-    <h1>Tìm kiếm thông tin</h1>
+    <h1>{{ t.search_title }}</h1>
     <form action="{% url 'core:search' %}" method="get" style="display:flex;gap:10px;margin:16px 0;">
-      <input type="text" name="q" value="{{ query }}" placeholder="Nhập từ khóa sản phẩm, tin tức, chi nhánh..." style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:6px;">
-      <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+      <input type="text" name="q" value="{{ query }}" placeholder="{{ t.search_input_ph }}" style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:6px;">
+      <button class="btn btn-primary" type="submit">{{ t.search_btn }}</button>
     </form>
 
     {% if query %}
       <p style="color:var(--bl-muted);">
-        Tìm thấy <strong>{{ total_count }}</strong> kết quả cho "<strong>{{ query }}</strong>" ({{ elapsed }} giây)
+        {{ t.search_found }} <strong>{{ total_count }}</strong> {{ t.search_results_for }} "<strong>{{ query }}</strong>" ({{ elapsed }} {{ t.search_seconds }})
       </p>
       {% for item in page_obj %}
         <div class="card" style="margin-bottom:12px;">
@@ -23,11 +23,11 @@
           <p style="margin:0;color:var(--bl-muted);font-size:14px;">{{ item.snippet }}</p>
         </div>
       {% empty %}
-        <div class="alert alert-error">Không tìm thấy kết quả phù hợp với từ khóa "{{ query }}".</div>
+        <div class="alert alert-error">{{ t.search_none }} "{{ query }}".</div>
       {% endfor %}
       {% include "includes/pagination.html" with page_obj=page_obj query_prefix="q="|add:query %}
     {% else %}
-      <p style="color:var(--bl-muted);">Vui lòng nhập từ khóa để tìm kiếm sản phẩm, tin tức, mạng lưới hoặc việc làm.</p>
+      <p style="color:var(--bl-muted);">{{ t.search_hint }}</p>
     {% endif %}
   </div>
 </section>

@@ -1,6 +1,7 @@
 """Views for insurance product categories, disclosures, and detail pages."""
 
 from django.shortcuts import get_object_or_404, redirect, render
+from core.i18n import get_lang, pick
 from core.validators import paginate_queryset
 from products.models import Product, ProductCategory, ProductDisclosure
 
@@ -13,7 +14,7 @@ def personal_list(request):
     return render(
         request,
         "products/personal_list.html",
-        {"products": items, "page_title": "Sản phẩm cá nhân"},
+        {"products": items, "page_title": pick(get_lang(request), "Sản phẩm cá nhân", "Personal Products")},
     )
 
 
@@ -25,7 +26,7 @@ def enterprise_list(request):
     return render(
         request,
         "products/enterprise_list.html",
-        {"categories": categories, "page_title": "Sản phẩm doanh nghiệp"},
+        {"categories": categories, "page_title": pick(get_lang(request), "Sản phẩm doanh nghiệp", "Corporate Products")},
     )
 
 
@@ -49,7 +50,7 @@ def online_list(request):
         request,
         "products/disclosure_list.html",
         {
-            "page_title": "Sản phẩm trên môi trường mạng",
+            "page_title": pick(get_lang(request), "Sản phẩm trên môi trường mạng", "Online Products & Digital Channels"),
             "page_obj": paginate_queryset(request, disclosures, per_page=6),
         },
     )
@@ -62,7 +63,7 @@ def disclosure_list(request):
         request,
         "products/disclosure_list.html",
         {
-            "page_title": "Công bố sản phẩm mới",
+            "page_title": pick(get_lang(request), "Công bố sản phẩm mới", "New Product Disclosures"),
             "page_obj": paginate_queryset(request, disclosures, per_page=6),
         },
     )

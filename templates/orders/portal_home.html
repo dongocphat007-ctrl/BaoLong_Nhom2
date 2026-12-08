@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% load humanize %}
-{% block title %}Bảo Tâm An Trực Tuyến — Bảo hiểm Bảo Long{% endblock %}
+{% block title %}{{ t.bta_online_bc }} — {% if current_lang == 'en' %}Bao Long Insurance{% else %}Bảo hiểm Bảo Long{% endif %}{% endblock %}
 {% block breadcrumb %}
-  {% include "includes/breadcrumb.html" with current_label="Bảo Tâm An Trực Tuyến" %}
+  {% include "includes/breadcrumb.html" with current_label=t.bta_online_bc %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div>
-        <h1>Cổng Bảo hiểm Trực tuyến Bảo Tâm An</h1>
-        <p style="color:var(--bl-muted);">Đăng ký bảo vệ sức khỏe &amp; tai nạn trực tuyến — Tính phí tự động theo gói &amp; chu kỳ.</p>
+        <h1>{{ t.bta_portal_h1 }}</h1>
+        <p style="color:var(--bl-muted);">{{ t.bta_portal_sub }}</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-gold" href="{% url 'orders:register' %}">Đăng ký mua ngay</a>
-        <a class="btn btn-outline" href="{% url 'lookup:certificate' %}">Tra cứu hợp đồng</a>
+        <a class="btn btn-gold" href="{% url 'orders:register' %}">{{ t.prod_buy_now }}</a>
+        <a class="btn btn-outline" href="{% url 'lookup:certificate' %}">{{ t.bta_lookup_contract }}</a>
         {% if user.is_authenticated %}
           <form action="{% url 'orders:logout' %}" method="post" style="display:inline;">
             {% csrf_token %}
-            <button class="btn btn-outline" type="submit">Đăng xuất ({{ user.username }})</button>
+            <button class="btn btn-outline" type="submit">{{ t.bta_logout }} ({{ user.username }})</button>
           </form>
         {% else %}
-          <a class="btn btn-primary" href="{% url 'orders:login' %}">Đăng nhập</a>
+          <a class="btn btn-primary" href="{% url 'orders:login' %}">{{ t.bta_login }}</a>
         {% endif %}
       </div>
     </div>
@@ -30,36 +30,36 @@
       {% for plan in plans %}
         <div class="card">
           <div>
-            <h3>{{ plan.name }}</h3>
-            <p style="font-size:14px;color:var(--bl-muted);">Quyền lợi tối đa: <strong>{{ plan.coverage_limit|intcomma:False }} đ</strong></p>
-            <p style="font-size:14px;">Phí tháng: <strong>{{ plan.monthly_fee|intcomma:False }} đ</strong><br>Phí năm: <strong>{{ plan.yearly_fee|intcomma:False }} đ</strong></p>
-            <p style="font-size:13px;color:var(--bl-muted);">{{ plan.description }}</p>
+            <h3>{{ plan.name|tr:current_lang }}</h3>
+            <p style="font-size:14px;color:var(--bl-muted);">{{ t.bta_max_benefit }} <strong>{{ plan.coverage_limit|intcomma:False }} {{ t.currency_short }}</strong></p>
+            <p style="font-size:14px;">{{ t.bta_monthly }} <strong>{{ plan.monthly_fee|intcomma:False }} {{ t.currency_short }}</strong><br>{{ t.bta_yearly }} <strong>{{ plan.yearly_fee|intcomma:False }} {{ t.currency_short }}</strong></p>
+            <p style="font-size:13px;color:var(--bl-muted);">{{ plan.description|tr:current_lang }}</p>
           </div>
-          <a class="btn btn-primary" href="{% url 'orders:register' %}">Chọn gói này</a>
+          <a class="btn btn-primary" href="{% url 'orders:register' %}">{{ t.bta_choose_plan }}</a>
         </div>
       {% endfor %}
     </div>
 
     {% if user.is_authenticated %}
       <div style="margin-top:36px;">
-        <h2>Đơn hàng Bảo Tâm An của bạn ({{ user.username }})</h2>
+        <h2>{{ t.bta_your_orders }} ({{ user.username }})</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>Mã đơn</th><th>Gói bảo hiểm</th><th>Chu kỳ</th><th>Phí</th><th>Trạng thái</th><th>Chi tiết</th></tr>
+              <tr><th>{{ t.bta_th_code }}</th><th>{{ t.bta_th_plan }}</th><th>{{ t.bta_th_cycle }}</th><th>{{ t.bta_th_fee }}</th><th>{{ t.bta_th_status }}</th><th>{{ t.bta_th_detail }}</th></tr>
             </thead>
             <tbody>
               {% for order in user_orders %}
                 <tr>
                   <td>{{ order.order_code }}</td>
-                  <td>{{ order.plan.name }}</td>
-                  <td>{{ order.get_billing_cycle_display }}</td>
-                  <td>{{ order.calculated_fee|intcomma:False }} đ</td>
-                  <td>{{ order.get_payment_status_display }}</td>
-                  <td><a href="{% url 'orders:order_detail' order.order_code %}">Xem</a></td>
+                  <td>{{ order.plan.name|tr:current_lang }}</td>
+                  <td>{{ order.get_billing_cycle_display|tr:current_lang }}</td>
+                  <td>{{ order.calculated_fee|intcomma:False }} {{ t.currency_short }}</td>
+                  <td>{{ order.get_payment_status_display|tr:current_lang }}</td>
+                  <td><a href="{% url 'orders:order_detail' order.order_code %}">{{ t.view_detail }}</a></td>
                 </tr>
               {% empty %}
-                <tr><td colspan="6">Bạn chưa có đơn đăng ký nào.</td></tr>
+                <tr><td colspan="6">{{ t.bta_no_orders }}</td></tr>
               {% endfor %}
             </tbody>
           </table>

@@ -1,33 +1,33 @@
 {% extends "base.html" %}
-{% block title %}{{ job.title }} — Tuyển dụng Bảo Long{% endblock %}
+{% block title %}{{ job.title|tr:current_lang }} — {{ t.recruitment }}{% endblock %}
 {% block breadcrumb %}
   {% url 'recruitment:job_list' as hr_url %}
-  {% include "includes/breadcrumb.html" with parent_label="Tuyển dụng" parent_url=hr_url current_label=job.title %}
+  {% include "includes/breadcrumb.html" with parent_label=t.recruitment parent_url=hr_url current_label=job.title|tr:current_lang %}
 {% endblock %}
 {% block content %}
 <section class="section">
   <div class="container" style="max-width:900px;">
-    <h1>{{ job.title }}</h1>
+    <h1>{{ job.title|tr:current_lang }}</h1>
     <p style="color:var(--bl-muted);">
-      <strong>Khu vực:</strong> {{ job.location }} |
-      <strong>Nộp đơn tại:</strong> {{ job.submission_unit }} |
-      <strong>Hạn nộp:</strong> {{ job.deadline|date:"d/m/Y" }} |
+      <strong>{{ t.job_loc_label }}:</strong> {{ job.location|tr:current_lang }} |
+      <strong>{{ t.job_sub_unit }}:</strong> {{ job.submission_unit|tr:current_lang }} |
+      <strong>{{ t.job_deadline }}:</strong> {{ job.deadline|date:"d/m/Y" }} |
       <strong>Email HR:</strong> {{ job.apply_email }}
     </p>
 
     <div class="grid grid-2" style="margin-top:16px;">
       <div class="card">
-        <h3>Điều kiện dự tuyển</h3>
-        <p style="white-space:pre-line;">{{ job.requirements }}</p>
+        <h3>{{ t.job_req }}</h3>
+        <p style="white-space:pre-line;">{{ job.requirements|tr:current_lang }}</p>
       </div>
       <div class="card">
-        <h3>Mô tả công việc</h3>
-        <p style="white-space:pre-line;">{{ job.description }}</p>
+        <h3>{{ t.job_desc }}</h3>
+        <p style="white-space:pre-line;">{{ job.description|tr:current_lang }}</p>
       </div>
     </div>
 
     <div class="form-card" style="margin-top:28px;">
-      <h2>Nộp hồ sơ ứng tuyển trực tuyến</h2>
+      <h2>{{ t.job_form_h2 }}</h2>
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
@@ -41,11 +41,11 @@
         <div class="form-group">
           <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
             {{ form.agreed_privacy }}
-            <span>Tôi đã đọc và đồng ý với <a href="{% url 'cms:policy' %}" target="_blank">Chính sách bảo vệ và xử lý dữ liệu cá nhân</a>.</span>
+            <span>{{ t.job_agree_pre }} <a href="{% url 'cms:policy' %}" target="_blank">{{ t.job_agree_link }}</a>.</span>
           </label>
           {{ form.agreed_privacy.errors }}
         </div>
-        <button class="btn btn-primary" type="submit">Gửi hồ sơ ứng tuyển</button>
+        <button class="btn btn-primary" type="submit">{{ t.job_submit_cv }}</button>
       </form>
     </div>
   </div>
